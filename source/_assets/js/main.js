@@ -15,34 +15,25 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
+// Lenis 1.x：舊的 smooth／smoothTouch／direction 等參數已移除；用 CSS + stop/start
 if (typeof Lenis !== 'undefined') {
     const lenis = new Lenis({
         duration: 1.2,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        direction: 'vertical',
-        gestureDirection: 'vertical',
-        smooth: true,
-        mouseMultiplier: 1,
-        smoothTouch: false,
         touchMultiplier: 2,
-        infinite: false,
+        autoRaf: true,
     });
 
     window.lenis = lenis;
-
-    function raf(time) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
 }
 
 const mainHeader = document.getElementById('main-header');
 const mainNav = document.getElementById('main-nav');
+const backToTopBtn = document.getElementById('back-to-top');
 
 function updateHeaderOnScroll() {
-    const scrolled = window.scrollY > 20;
+    const y = window.lenis ? window.lenis.scroll : window.scrollY;
+    const scrolled = y > 20;
 
     if (mainNav) {
         mainNav.classList.toggle('py-5', !scrolled);
@@ -55,12 +46,21 @@ function updateHeaderOnScroll() {
         mainHeader.classList.toggle('shadow-md', scrolled);
         mainHeader.classList.toggle('rounded-b-[24px]', scrolled);
     }
+
+    if (backToTopBtn) {
+        const show = y > 400;
+        backToTopBtn.classList.toggle('opacity-0', !show);
+        backToTopBtn.classList.toggle('pointer-events-none', !show);
+    }
 }
 
-window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
+if (window.lenis) {
+    window.lenis.on('scroll', updateHeaderOnScroll);
+} else {
+    window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
+}
 updateHeaderOnScroll();
 
-const backToTopBtn = document.getElementById('back-to-top');
 if (backToTopBtn) {
     backToTopBtn.addEventListener('click', function () {
         if (window.lenis) {
@@ -85,6 +85,27 @@ function setMobileMenuIcon(name) {
     if (typeof lucide !== 'undefined') {
         lucide.createIcons();
     }
+
+    if (mobileMenuBtn) {
+        mobileMenuBtn.setAttribute('aria-expanded', name === 'x' ? 'true' : 'false');
+        mobileMenuBtn.setAttribute('aria-label', name === 'x' ? '關閉選單' : '開啟選單');
+    }
+}
+
+function lockPageScroll() {
+    document.documentElement.classList.add('overflow-hidden');
+    document.body.classList.add('overflow-hidden');
+    if (window.lenis) {
+        window.lenis.stop();
+    }
+}
+
+function unlockPageScroll() {
+    document.documentElement.classList.remove('overflow-hidden');
+    document.body.classList.remove('overflow-hidden');
+    if (window.lenis) {
+        window.lenis.start();
+    }
 }
 
 function closeMobileMenu() {
@@ -97,7 +118,7 @@ function closeMobileMenu() {
         mobileMenuOverlay.classList.add('hidden');
     }
     setMobileMenuIcon('menu');
-    document.body.classList.remove('overflow-hidden');
+    unlockPageScroll();
 }
 
 function openMobileMenu() {
@@ -110,7 +131,7 @@ function openMobileMenu() {
         mobileMenuOverlay.classList.remove('hidden');
     }
     setMobileMenuIcon('x');
-    document.body.classList.add('overflow-hidden');
+    lockPageScroll();
 }
 
 function toggleMobileMenu() {

@@ -23,3 +23,15 @@ alwaysApply: true
 
 - 一律根路徑：`/about/`、`/images/xxx.webp`，**不要用** `$page->baseUrl`。
 - canonical／og 用 `config.php` 的 `siteUrl`；上線前在 `config.production.php` 填入。
+
+## 站務資料集中在 `config.php`
+
+新站改站名、聯絡方式、選單、頁尾時，只改 `config.php`，不要改 nav／footer Blade：
+
+- `contactInfo`：電話／信箱／地址
+- `socialLinks`：社群（`url` 空或 `#` 就不輸出）
+- `navItems`／`navCta`：主選單與 CTA
+- `footerColumns`：頁尾連結欄
+- `features`：`lenis`／`swiper`／`fancybox` 開關（關了就不載 CDN）
+
+巢狀設定進 Blade 前用 `$page->asArray(...)`。

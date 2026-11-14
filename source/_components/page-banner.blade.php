@@ -4,7 +4,7 @@
             @if (!empty($enTitle))
                 <div class="text-main2 text-cb3 uppercase">{{ $enTitle }}</div>
             @endif
-            <h1 class="text-main1 text-ch3 md:text-ch2">{{ $zhTitle }}</h1>
+            <h1 class="text-main1 text-ch2">{{ $zhTitle }}</h1>
         </div>
 
         <div class="w-full flex justify-end items-center gap-2 relative z-10" data-aos="fade-up" data-aos-delay="100">
