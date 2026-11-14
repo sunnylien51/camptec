@@ -1,7 +1,7 @@
 <header id="main-header" class="w-full sticky top-0 z-[100] bg-transparent transition-all duration-300">
     <nav class="layout-grid py-5 justify-between items-center transition-all duration-300 relative" id="main-nav">
         <a href="/" class="flex items-center z-50">
-            <span class="font-serif text-h5 font-medium text-main1">{{ $page->siteName }}</span>
+            <span class="font-serif text-ch5 font-medium text-main1">{{ $page->siteName }}</span>
         </a>
 
         <button id="mobile-menu-btn" class="lg:hidden text-main1 p-2 focus:outline-none z-50 flex items-center justify-center cursor-pointer" aria-label="開啟選單">

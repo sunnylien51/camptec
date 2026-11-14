@@ -1,0 +1,25 @@
+---
+description: 母版共通約定：字級 token 命名（cb/ch/eb/eh，對齊 Figma）與根路徑連結
+alwaysApply: true
+---
+
+# 母版共通約定
+
+## 字級 token（對齊 Figma style，定義在 `source/_assets/css/main.css`）
+
+| 前綴 | 意義 | 範圍 |
+| ---- | ---- | ---- |
+| `cb` | 中文內文 | `text-cb1`…`cb3` |
+| `ch` | 中文標題 | `text-ch1`…`ch5` |
+| `eb` | 英文內文 | `text-eb1`…`eb3` |
+| `eh` | 英文標題 | `text-eh1`…`eh4` |
+
+- 數值依各站 Figma 調整，**名稱不變**；新站先改 main.css 該區，不另寫字級 class。
+- 響應式可直接寫 `md:text-ch2`、`lg:text-eh1`（`tailwind.config.js` 已 safelist）。
+- 不使用 `text-b*`、`text-h*` 舊命名。
+- 稿上字級對不上任何 token：先問使用者，不要原樣貼固定 px。
+
+## 連結與圖檔
+
+- 一律根路徑：`/about/`、`/images/xxx.webp`，**不要用** `$page->baseUrl`。
+- canonical／og 用 `config.php` 的 `siteUrl`；上線前在 `config.production.php` 填入。

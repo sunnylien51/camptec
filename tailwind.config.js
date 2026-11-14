@@ -8,6 +8,13 @@ export default {
         './source/**/*.md',
         './config.php',
     ],
+    // 字級 token 一律保留，供 md:/lg: 變體與尚未用到的 class（對齊 Figma style）
+    safelist: [
+        {
+            pattern: /^text-(cb|ch|eb|eh)[1-5]$/,
+            variants: ['md', 'lg'],
+        },
+    ],
     theme: {
         screens: {
             'md': '800px',
