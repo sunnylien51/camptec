@@ -1,0 +1,60 @@
+---
+description: 按鈕歸類流程：做頁面／切版時只要出現按鈕，必須先歸類到既有 btn-* 系列，不可另寫區塊專用按鈕樣式
+alwaysApply: true
+---
+
+# 按鈕歸類流程（btn-* 系列是唯一來源）
+
+按鈕樣式的唯一來源是 `source/_assets/css/main.css` 的 **BUTTONS** 區塊。
+**以該區塊實際內容為準**；下表只是對照速查，兩者不一致時以 main.css 為準，並順手更新下表。
+
+## 現有 btn 系列
+
+| class | 外觀 | 典型用途 |
+| ----- | ---- | -------- |
+| `btn-primary` | 實心 main1，hover main2 | 淺底的主要 CTA（立即諮詢、送出） |
+| `btn-accent` | 實心 main2，hover main1 | 次要 CTA、與 primary 並排的第二顆 |
+| `btn-outline` | main1 線框，hover 填滿 | 淺底的次要動作（了解更多、取消） |
+| `btn-outline-light` | 白線框，hover 填白 | 深色底／圖片上的按鈕 |
+| `btn-icon` | 圓形線框 icon（40px） | 社群連結、小工具 |
+| `btn-icon-solid` | 圓形實心 icon（40px） | 返回頂端、浮動操作 |
+| `btn-sm` / `btn-lg` | 尺寸修飾，只改 padding | 搭配以上任一個 |
+
+不屬於按鈕系列（保持現狀，不必歸類）：`nav-link`、`dropdown-item`、一般文字連結、漢堡選單 `#mobile-menu-btn`（結構性控制項）。
+
+## 何時觸發
+
+只要這次要新增或修改的程式碼裡出現下列任一種，就要走歸類流程：
+
+- `<button>`、`<input type="submit|button">`
+- 長得像按鈕的 `<a>`（有底色／邊框／圓角＋padding 的 CTA、「了解更多」、「立即諮詢」）
+- 使用者貼上的 Figma／HTML／Tailwind 稿中的按鈕區塊
+- 圓形／方形的 icon 按鈕
+
+## 流程（依序執行，不可跳過）
+
+1. **盤點**：列出這次所有按鈕，標出位置（頁面／區塊）與外觀（底色、邊框、圓角、是否在深色底）。
+2. **對照** `btn-*` 系列，每顆分成三類：
+   - **明確對得上**：直接套用該 class，不用問。
+   - **有 2 個以上可能**（例如淺底線框到底用 `btn-outline` 還是 `btn-accent`）：用 `AskQuestion` 詢問，選項列出候選 class。
+   - **都不像**：用 `AskQuestion` 詢問，選項為「改用 `btn-xxx`（最接近者）」與「新增變體」。
+3. **使用者確認新增變體後**，才可以改 main.css：
+   - 只能加在 **BUTTONS** 區塊內，命名 `btn-*`；
+   - 同步更新 main.css 該區塊的註解清單與本檔上方表格；
+   - 若是通用變體，也提醒使用者是否要回灌到 mother 母版。
+4. 完成後在回覆末尾附一張「按鈕歸類」表：
+
+   | 位置 | 原稿外觀 | 套用 class | 狀態（直接對應／已詢問／新增） |
+   | ---- | -------- | ---------- | ------------------------------ |
+
+## 禁止
+
+- 為單一區塊另寫按鈕 class，例如 `.hero-btn`、`.product-card-btn`、`.cta-button`，或寫在 main.css 的其他區塊。
+- 在 Blade 裡用一長串 Tailwind 手刻按鈕（如 `px-6 py-3 rounded-full bg-main1 text-white …`）。
+- 直接沿用稿上的陌生按鈕色、固定寬高、陌生字體。
+- 為了「這一站先這樣」而未經詢問就新增 btn 變體；缺變體一律先問。
+
+## 允許寫在按鈕元素上的 utility
+
+只限版面／位置類：`w-full`、`lg:w-auto`、`mt-*`、`shrink-0`、`fixed`／`absolute` 定位、`data-aos`。
+**顏色、邊框、圓角、hover 色、padding 不可用 utility 覆寫**；要不同外觀請走流程第 2 步。

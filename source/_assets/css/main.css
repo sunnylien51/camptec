@@ -1,0 +1,289 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+:root {
+  --font-sans: 'Poppins', 'Noto Sans TC', sans-serif;
+  --font-serif: 'Cormorant Infant', 'Noto Serif TC', serif;
+}
+
+@layer base {
+  .resize-animation-stopper,
+  .resize-animation-stopper * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@layer components {
+  /* ================= BUTTONS（按鈕系列，唯一來源）=================
+     規則：一顆按鈕只寫一個 btn-* class；要改尺寸再加 btn-sm / btn-lg。
+     新站不要另寫 .hero-btn / .xxx-btn 或一長串 inline 按鈕 class；
+     缺變體時依 .cursor/rules/buttons.mdc 先詢問，再加在這一區。
+     ------------------------------------------------------------
+     btn-primary        實心主色（main1 → hover main2）      淺底主要 CTA
+     btn-accent         實心強調色（main2 → hover main1）    次要 CTA／搭配 primary
+     btn-outline        main1 線框，hover 填滿               淺底次要動作
+     btn-outline-light  白線框，hover 填白                   深色底／圖片上
+     btn-icon           圓形線框 icon（40px）                社群、小工具
+     btn-icon-solid     圓形實心 icon（40px）                返回頂端等
+     btn-sm / btn-lg    尺寸修飾（只改 padding）
+  */
+  .btn-primary,
+  .btn-accent,
+  .btn-outline,
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-medium cursor-pointer transition-colors duration-300;
+  }
+
+  .btn-primary {
+    @apply bg-main1 text-white hover:bg-main2;
+  }
+
+  .btn-accent {
+    @apply bg-main2 text-white hover:bg-main1;
+  }
+
+  .btn-outline {
+    @apply border border-main1 text-main1 hover:bg-main1 hover:text-white;
+  }
+
+  .btn-outline-light {
+    @apply border border-white text-white hover:bg-white hover:text-main1;
+  }
+
+  .btn-icon,
+  .btn-icon-solid {
+    @apply inline-flex items-center justify-center w-10 h-10 rounded-full cursor-pointer transition-colors duration-300;
+  }
+
+  .btn-icon {
+    @apply border border-gray1 text-main1 hover:bg-main1 hover:text-white;
+  }
+
+  .btn-icon-solid {
+    @apply bg-main1 text-white hover:bg-main2;
+  }
+
+  /* 尺寸修飾：放在變體之後，才能覆蓋預設 padding */
+  .btn-sm {
+    @apply px-4 py-2;
+  }
+
+  .btn-lg {
+    @apply px-8 py-4;
+  }
+
+  .btn-primary:focus-visible,
+  .btn-accent:focus-visible,
+  .btn-outline:focus-visible,
+  .btn-outline-light:focus-visible,
+  .btn-icon:focus-visible,
+  .btn-icon-solid:focus-visible {
+    outline: 2px solid theme('colors.main2');
+    outline-offset: 2px;
+  }
+
+  /* AOS 會寫 inline transition-duration，進場完成後把按鈕過渡改回來（蘭頓站踩過的坑） */
+  .btn-primary.aos-animate,
+  .btn-accent.aos-animate,
+  .btn-outline.aos-animate,
+  .btn-outline-light.aos-animate,
+  .btn-icon.aos-animate,
+  .btn-icon-solid.aos-animate {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+  }
+
+  .nav-link {
+    @apply relative py-1.5 lg:py-2 text-main1 font-medium transition-colors hover:text-main2 flex items-center gap-1;
+    font-size: 16px;
+    line-height: 1.9;
+    letter-spacing: 0.06em;
+  }
+
+  @screen lg {
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: theme('colors.main2');
+      transition: width 0.25s ease-in-out;
+    }
+
+    .group:hover .nav-link::after,
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+  }
+
+  .group:hover .nav-link,
+  .nav-link:hover,
+  .mobile-dropdown.active > .nav-link {
+    color: theme('colors.main2');
+  }
+
+  .nav-link.active {
+    @apply text-main2 font-semibold;
+  }
+
+  .dropdown-menu-wrapper {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 100%;
+  }
+
+  .dropdown-menu-inner {
+    overflow: hidden;
+  }
+
+  .mobile-dropdown.active > .dropdown-menu-wrapper {
+    grid-template-rows: 1fr;
+  }
+
+  @screen lg {
+    .dropdown-menu-wrapper {
+      position: absolute;
+      display: block;
+      grid-template-rows: none;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      width: auto;
+      z-index: 50;
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+
+    .group:hover > .dropdown-menu-wrapper {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+  }
+
+  .dropdown-item {
+    @apply relative flex justify-between items-center pl-4 pr-3 py-2.5 text-gray4 hover:text-main1 hover:bg-bg transition-colors border-b border-gray1 last:border-b-0 font-medium;
+    font-size: 16px;
+    line-height: 1.9;
+    letter-spacing: 0.06em;
+  }
+
+  .dropdown-item-arrow {
+    color: theme('colors.main2');
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: all 0.2s ease-in-out;
+  }
+
+  .dropdown-item:hover .dropdown-item-arrow {
+    opacity: 1;
+    transform: translateX(2px);
+  }
+}
+
+@layer utilities {
+  .layout-grid {
+    display: flex;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    
+    /* 799px 以下 (預設行動版邊距) */
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+
+    /* 800px - 1199px 平板 */
+    @screen md {
+      padding-left: 3rem;
+      padding-right: 3rem;
+    }
+
+    /* 1200px 以上 桌機 */
+    @screen lg {
+      padding-left: 4.5rem;
+      padding-right: 4.5rem;
+      max-width: 1440px;
+    }
+  }
+
+  .inner-page-padding {
+    padding-top: 56px;
+    padding-bottom: 80px;
+
+    @media (min-width: 880px) {
+      padding-top: 64px;
+      padding-bottom: 96px;
+    }
+
+    @screen lg {
+      padding-top: 96px;
+      padding-bottom: 128px;
+    }
+  }
+
+  /* ================= HEADING TOKENS (明體 / 襯線) ================= */
+  .text-h1 {
+    font-family: var(--font-serif);
+    font-size: 66px;
+    line-height: 1.05;
+    letter-spacing: 0.05em;
+  }
+
+  .text-h2 {
+    font-family: var(--font-serif);
+    font-size: 40px;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+  }
+
+  .text-h3 {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+  }
+
+  .text-h4 {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+  }
+
+  .text-h5 {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+  }
+
+  /* ================= BODY TOKENS (黑體 / 無襯線) ================= */
+  .text-b1 {
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 1.8;
+    letter-spacing: 0.06em;
+  }
+
+  .text-b2 {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.9;
+    letter-spacing: 0.06em;
+  }
+
+  .text-b3 {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.6;
+    letter-spacing: 0.1em;
+  }
+}
