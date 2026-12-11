@@ -260,5 +260,90 @@
             </div>
         </div>
     </section>
+
+    {{-- 04_Strengths --}}
+    @php
+        $strengthItems = array_map(
+            fn ($item) => $page->asArray($item),
+            $page->asArray($page->strengthItems ?? [])
+        );
+        $strengthTotal = str_pad((string) count($strengthItems), 2, '0', STR_PAD_LEFT);
+    @endphp
+    <section id="strengths" class="w-full bg-bg py-20 lg:py-[140px]">
+        <div class="layout-grid flex-col gap-12 lg:gap-14 items-start">
+            {{-- Header --}}
+            <div class="w-full flex items-end justify-between gap-6" data-aos="fade-up">
+                <div class="flex flex-col gap-4 items-start">
+                    <div class="flex items-center gap-2">
+                        <span class="text-b3 text-main2">03</span>
+                        <span class="w-10 h-px bg-main2" aria-hidden="true"></span>
+                        <span class="text-b3 text-main2">STRENGTH</span>
+                    </div>
+                    <h2 class="text-h1 text-main1">Why Camptec</h2>
+                </div>
+                <span class="text-b3 text-main1/50 shrink-0">01 — {{ $strengthTotal }}</span>
+            </div>
+
+            {{-- Horizontal Accordion (Desktop) / Vertical Accordion (Mobile) --}}
+            <div id="strengths-accordion" class="w-full flex flex-col lg:flex-row lg:h-[560px] items-stretch" data-aos="fade-up" data-aos-delay="100">
+                @foreach ($strengthItems as $index => $item)
+                    @php $isOpen = $index === 0; @endphp
+                    <div
+                        class="strength-item relative flex flex-col gap-5 border-main1/20 lg:border-l first:lg:border-l-0 py-5 lg:py-5 transition-all duration-500 ease-out cursor-pointer overflow-hidden {{ $isOpen ? 'is-open lg:flex-[2.2] lg:pr-8 lg:pl-0 first:lg:pl-0' : 'lg:flex-1 lg:px-5' }}"
+                        data-index="{{ $index }}"
+                        role="button"
+                        tabindex="0"
+                        aria-expanded="{{ $isOpen ? 'true' : 'false' }}"
+                    >
+                        {{-- Top 2px Indicator Bar --}}
+                        <div
+                            class="strength-bar absolute left-0 right-0 top-0 h-[2px] transition-colors duration-300 {{ $isOpen ? 'bg-main3' : 'bg-main1/90' }}"
+                            aria-hidden="true"
+                        ></div>
+
+                        {{-- Meta Row --}}
+                        <div class="w-full flex items-center justify-between">
+                            <span class="strength-num text-b3 transition-colors duration-300 {{ $isOpen ? 'text-main3' : 'text-main2' }}">
+                                {{ $item['num'] }}
+                            </span>
+                            <span class="strength-status text-b3 text-main3 {{ $isOpen ? '' : 'hidden' }}">
+                                OPEN
+                            </span>
+                            <span class="strength-plus text-main1 {{ $isOpen ? 'hidden' : '' }}" aria-hidden="true">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </span>
+                        </div>
+
+                        {{-- Title --}}
+                        <h3 class="strength-title text-main1 transition-all duration-300 {{ $isOpen ? 'text-h2 lg:text-[44px] leading-[1.12]' : 'text-h3 leading-[1.15]' }}">
+                            {{ $item['title'] }}
+                        </h3>
+
+                        {{-- Expandable Body --}}
+                        <div class="strength-body flex-1 flex flex-col gap-5 min-h-0 {{ $isOpen ? 'flex' : 'hidden' }}">
+                            <div class="relative w-full h-[220px] lg:h-auto lg:flex-1 min-h-0 rounded-[2px] overflow-hidden">
+                                <img
+                                    src="{{ $item['image'] }}"
+                                    alt="{{ $item['title'] }}"
+                                    class="w-full h-full object-cover object-center"
+                                >
+                            </div>
+                            <p class="text-b2 text-main1/75">
+                                {{ $item['desc'] }}
+                            </p>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            {{-- CTA --}}
+            <div data-aos="fade-up" data-aos-delay="150">
+                <a href="/#contact" class="btn-outline">
+                    <span>DISCOVER MORE</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </section>
 </main>
 @endsection
