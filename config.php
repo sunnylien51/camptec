@@ -7,10 +7,11 @@ return [
     // 正式網址（無結尾斜線），用於 canonical／og:url／og:image；上線前在 config.production.php 覆寫
     'siteUrl' => '',
     // og:image 預設 /images/og.jpg（建議 1200x630），可在單頁 front matter 用 ogImage 覆寫
-    'siteName' => '公司名稱',
-    'siteDescription' => '公司描述',
-    'description' => '公司描述',
-    'language' => 'zh-Hant',
+    'siteName' => 'CampTec',
+    'companyName' => 'Tai Chung Canvas Co., Ltd.',
+    'siteDescription' => 'Engineering high-performance tents since 1952. Tai Chung Canvas Co., Ltd. (CampTec) — The Tent Creating Company.',
+    'description' => 'Engineering high-performance tents since 1952. Tai Chung Canvas Co., Ltd. (CampTec) — The Tent Creating Company.',
+    'language' => 'en',
     'collections' => [],
 
     /*
@@ -31,10 +32,11 @@ return [
     |--------------------------------------------------------------------------
     */
     'contactInfo' => [
-        'tel' => '02-1234-5678',
-        'telHref' => '0212345678',
-        'email' => 'info@example.com',
-        'address' => '台北市示例區示例路 1 號',
+        'tel' => '+886-3-3250080',
+        'telHref' => '+88633250080',
+        'fax' => '+886-3-3255845',
+        'email' => 'vivien_tai@camptec.com',
+        'address' => 'No.19, Ho Ai St., Taoyuan City, Taiwan (R.O.C.)',
     ],
 
     /*
@@ -57,54 +59,66 @@ return [
     | children 有值時渲染下拉；cta 是選單右側按鈕
     */
     'navItems' => [
-        ['label' => '關於我們', 'url' => '/about/'],
-        ['label' => '最新消息', 'url' => '/news/'],
-        [
-            'label' => '服務項目',
-            'url' => '/services/',
-            'children' => [
-                ['label' => '服務項目一', 'url' => '/services/'],
-                ['label' => '服務項目二', 'url' => '/services/'],
-            ],
-        ],
-        ['label' => '聯絡我們', 'url' => '/contact/'],
+        ['label' => 'ABOUT', 'url' => '/#about'],
+        ['label' => 'R&D', 'url' => '/#rd'],
+        ['label' => 'STRENGTHS', 'url' => '/#strengths'],
+        ['label' => 'SERVICES', 'url' => '/#services'],
+        ['label' => 'FACILITIES', 'url' => '/#facilities'],
     ],
     'navCta' => [
-        'label' => '立即諮詢',
-        'url' => '/contact/',
+        'label' => 'Contact us',
+        'url' => '/#contact',
     ],
 
     /*
     |--------------------------------------------------------------------------
-    | 頁尾連結欄（右側多欄）
+    | 頁尾連結欄（右側 NAVIGATE）
     |--------------------------------------------------------------------------
     | 每欄可有 title + links；沒有 title 時 links 當頂層連結
     */
     'footerColumns' => [
         [
+            'title' => 'NAVIGATE',
             'links' => [
-                ['label' => '關於我們', 'url' => '/about/'],
-                ['label' => '最新消息', 'url' => '/news/'],
+                ['label' => 'About', 'url' => '/#about'],
+                ['label' => 'R&D', 'url' => '/#rd'],
+                ['label' => 'Strengths', 'url' => '/#strengths'],
+                ['label' => 'Services', 'url' => '/#services'],
+                ['label' => 'Facilities', 'url' => '/#facilities'],
+                ['label' => 'Contact', 'url' => '/#contact'],
             ],
         ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | 首頁 R&D 能力卡片（01–04，進頁面時左欄顯示 01/03、右欄顯示 02/04）
+    |--------------------------------------------------------------------------
+    */
+    'rdCapabilities' => [
         [
-            'title' => '服務項目',
-            'links' => [
-                ['label' => '服務項目一', 'url' => '/services/'],
-                ['label' => '服務項目二', 'url' => '/services/'],
-            ],
+            'num' => '01',
+            'title' => 'CAD Engineering',
+            'desc' => 'Advanced pattern-generating tools translate complex 3D tent geometry into exact flat templates.',
+            'image' => '/images/rd1.webp',
         ],
         [
-            'links' => [
-                ['label' => '聯絡我們', 'url' => '/contact/'],
-            ],
+            'num' => '02',
+            'title' => 'Pattern Technicians',
+            'desc' => 'Veteran pattern makers refine pole curvature, sleeve angles, fabric tension, and reinforcement points for structural stability.',
+            'image' => '/images/rd2.webp',
         ],
         [
-            'title' => '條款',
-            'links' => [
-                ['label' => '隱私權聲明', 'url' => '/privacy/'],
-                ['label' => '使用者條款', 'url' => '/terms/'],
-            ],
+            'num' => '03',
+            'title' => 'Sample Sewing',
+            'desc' => 'Dedicated prototype sewers skilled in ultralight coated textiles, bar-tack reinforcements, and technical seam construction.',
+            'image' => '/images/rd3.webp',
+        ],
+        [
+            'num' => '04',
+            'title' => 'Material Library',
+            'desc' => 'Immediate in-house access to waterproof fabrics, coatings, poles, zippers, and hardware for rapid prototyping without sourcing delays.',
+            'image' => '/images/rd4.webp',
         ],
     ],
 

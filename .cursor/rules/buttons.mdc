@@ -10,15 +10,21 @@ alwaysApply: true
 
 ## 現有 btn 系列
 
-| class | 外觀 | 典型用途 |
-| ----- | ---- | -------- |
-| `btn-primary` | 實心 main1，hover main2 | 淺底的主要 CTA（立即諮詢、送出） |
-| `btn-accent` | 實心 main2，hover main1 | 次要 CTA、與 primary 並排的第二顆 |
-| `btn-outline` | main1 線框，hover 填滿 | 淺底的次要動作（了解更多、取消） |
-| `btn-outline-light` | 白線框，hover 填白 | 深色底／圖片上的按鈕 |
-| `btn-icon` | 圓形線框 icon（40px） | 社群連結、小工具 |
-| `btn-icon-solid` | 圓形實心 icon（40px） | 返回頂端、浮動操作 |
-| `btn-sm` / `btn-lg` | 尺寸修飾，只改 padding | 搭配以上任一個 |
+命名依 Figma「Button」元件（node 3530:236）：style（Primary／Outline／Text）× surface（Light＝淺底用、Dark＝深底用）。
+
+| class | Figma 對應 | 外觀 | 典型用途 |
+| ----- | ---------- | ---- | -------- |
+| `btn-primary` | Primary Light | 實心 main1，hover main1-deep | 淺底的主要 CTA（立即諮詢、送出） |
+| `btn-light` | Primary Dark | 實心米白 bg，hover 白 | 深底的主要 CTA |
+| `btn-outline` | Outline Light | main1 線框，hover 填滿 | 淺底的次要動作（了解更多、取消） |
+| `btn-outline-light` | Outline Dark | 米白半透明線框，hover 米白填滿 | 深色底／圖片上的次要動作 |
+| `btn-text` | Text Light | main1 底線連結，hover main3 | 淺底的行內連結 |
+| `btn-text-light` | Text Dark | 米白底線連結，hover main3 | 深底的行內連結 |
+| `btn-icon` | — | 圓形線框 icon（40px） | 社群連結、小工具 |
+| `btn-icon-solid` | — | 圓形實心 icon（40px） | 返回頂端、浮動操作 |
+| `btn-sm` / `btn-lg` | — | 尺寸修飾（改高度與 padding） | 搭配以上任一個 |
+
+膠囊按鈕（primary／light／outline／outline-light）高 56px、左右 padding 28px；按鈕標籤為 Outfit 12px 大寫。
 
 不屬於按鈕系列（保持現狀，不必歸類）：`nav-link`、`dropdown-item`、一般文字連結、漢堡選單 `#mobile-menu-btn`（結構性控制項）。
 

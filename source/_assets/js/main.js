@@ -28,38 +28,7 @@ if (typeof Lenis !== 'undefined') {
 }
 
 const mainHeader = document.getElementById('main-header');
-const mainNav = document.getElementById('main-nav');
 const backToTopBtn = document.getElementById('back-to-top');
-
-function updateHeaderOnScroll() {
-    const y = window.lenis ? window.lenis.scroll : window.scrollY;
-    const scrolled = y > 20;
-
-    if (mainNav) {
-        mainNav.classList.toggle('py-5', !scrolled);
-        mainNav.classList.toggle('py-3', scrolled);
-    }
-
-    if (mainHeader) {
-        mainHeader.classList.toggle('bg-transparent', !scrolled);
-        mainHeader.classList.toggle('bg-white', scrolled);
-        mainHeader.classList.toggle('shadow-md', scrolled);
-        mainHeader.classList.toggle('rounded-b-[24px]', scrolled);
-    }
-
-    if (backToTopBtn) {
-        const show = y > 400;
-        backToTopBtn.classList.toggle('opacity-0', !show);
-        backToTopBtn.classList.toggle('pointer-events-none', !show);
-    }
-}
-
-if (window.lenis) {
-    window.lenis.on('scroll', updateHeaderOnScroll);
-} else {
-    window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
-}
-updateHeaderOnScroll();
 
 if (backToTopBtn) {
     backToTopBtn.addEventListener('click', function () {
@@ -88,7 +57,7 @@ function setMobileMenuIcon(name) {
 
     if (mobileMenuBtn) {
         mobileMenuBtn.setAttribute('aria-expanded', name === 'x' ? 'true' : 'false');
-        mobileMenuBtn.setAttribute('aria-label', name === 'x' ? '關閉選單' : '開啟選單');
+        mobileMenuBtn.setAttribute('aria-label', name === 'x' ? 'Close menu' : 'Open menu');
     }
 }
 
@@ -148,6 +117,13 @@ if (mobileMenuBtn && navMenu) {
     if (mobileMenuOverlay) {
         mobileMenuOverlay.addEventListener('click', closeMobileMenu);
     }
+    navMenu.querySelectorAll('a:not(.mobile-dropdown-toggle)').forEach((link) => {
+        link.addEventListener('click', () => {
+            if (window.innerWidth < 1200) {
+                closeMobileMenu();
+            }
+        });
+    });
 }
 
 let resizeTimer;
@@ -190,4 +166,218 @@ document.querySelectorAll('.mobile-dropdown-toggle').forEach((toggle) => {
             }
         }
     });
+});
+
+// ================= Home Hero Slideshow (GSAP Horizontal Stretch) =================
+document.addEventListener('DOMContentLoaded', function () {
+    const heroSection = document.getElementById('hero');
+    const slideshowEl = document.getElementById('hero-slideshow');
+    if (!heroSection || !slideshowEl || typeof gsap === 'undefined') {
+        return;
+    }
+
+    const slides = Array.from(slideshowEl.querySelectorAll('.hero-slide'));
+    const slidesInner = slides.map((s) => s.querySelector('.hero-slide-img'));
+    const total = slides.length;
+    if (total < 2) {
+        return;
+    }
+
+    const currentEl = document.getElementById('hero-slide-current');
+    const progressEl = document.getElementById('hero-slide-progress');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let current = 0;
+    let isAnimating = false;
+    let autoplayTimer = null;
+
+    function updateProgress(index) {
+        const step = (index % total) + 1;
+        if (currentEl) {
+            currentEl.textContent = String(step).padStart(2, '0');
+        }
+        if (progressEl) {
+            progressEl.style.width = ((step / total) * 100) + '%';
+        }
+    }
+
+    function navigate(direction) {
+        if (isAnimating) {
+            return;
+        }
+        isAnimating = true;
+
+        const previous = current;
+        current =
+            direction === 1
+                ? (current < total - 1 ? current + 1 : 0)
+                : (current > 0 ? current - 1 : total - 1);
+
+        const currentSlide = slides[previous];
+        const currentInner = slidesInner[previous];
+        const upcomingSlide = slides[current];
+        const upcomingInner = slidesInner[current];
+
+        updateProgress(current);
+
+        if (prefersReducedMotion.matches) {
+            gsap.set(upcomingSlide, { opacity: 0, yPercent: 0, zIndex: 3, pointerEvents: 'auto' });
+            gsap.set(currentSlide, { zIndex: 2 });
+            gsap.to(upcomingSlide, {
+                opacity: 1,
+                duration: 0.6,
+                ease: 'power2.out',
+                onComplete: () => {
+                    gsap.set(currentSlide, { opacity: 0, zIndex: 1, pointerEvents: 'none' });
+                    gsap.set(upcomingSlide, { zIndex: 2 });
+                    isAnimating = false;
+                },
+            });
+            return;
+        }
+
+        gsap
+            .timeline({
+                defaults: {
+                    duration: 1.6,
+                    ease: 'power3.inOut',
+                },
+                onStart: () => {
+                    gsap.set(currentSlide, { zIndex: 2, opacity: 1 });
+                    gsap.set(upcomingSlide, { zIndex: 3, opacity: 1, pointerEvents: 'auto' });
+                },
+                onComplete: () => {
+                    gsap.set(currentSlide, { opacity: 0, xPercent: 0, zIndex: 1, pointerEvents: 'none' });
+                    gsap.set(currentInner, { xPercent: 0, scaleX: 1 });
+                    gsap.set(upcomingSlide, { zIndex: 2 });
+                    isAnimating = false;
+                },
+            })
+            .addLabel('start', 0)
+            .to(
+                currentSlide,
+                {
+                    xPercent: -direction * 100,
+                },
+                'start'
+            )
+            .to(
+                currentInner,
+                {
+                    startAt: {
+                        transformOrigin: direction === 1 ? '100% 50%' : '0% 50%',
+                        scaleX: 1,
+                    },
+                    scaleX: 2,
+                },
+                'start'
+            )
+            .fromTo(
+                upcomingSlide,
+                {
+                    xPercent: direction * 100,
+                },
+                {
+                    xPercent: 0,
+                },
+                'start'
+            )
+            .fromTo(
+                upcomingInner,
+                {
+                    transformOrigin: direction === 1 ? '0% 50%' : '100% 50%',
+                    xPercent: -direction * 100,
+                    scaleX: 2,
+                },
+                {
+                    xPercent: 0,
+                    scaleX: 1,
+                },
+                'start'
+            );
+    }
+
+    function resetAutoplay() {
+        if (autoplayTimer) {
+            clearInterval(autoplayTimer);
+        }
+        autoplayTimer = setInterval(() => {
+            navigate(1);
+        }, 5000);
+    }
+
+    // 滑鼠按住拖曳 / 觸控滑動換圖（不攔截頁面滾輪，避免影響往下瀏覽）
+    let pointerDown = false;
+    let startX = 0;
+    let startY = 0;
+
+    heroSection.addEventListener('pointerdown', (e) => {
+        pointerDown = true;
+        startX = e.clientX;
+        startY = e.clientY;
+    });
+
+    window.addEventListener('pointerup', (e) => {
+        if (!pointerDown) {
+            return;
+        }
+        pointerDown = false;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        const absX = Math.abs(dx);
+        const absY = Math.abs(dy);
+
+        if (Math.max(absX, absY) > 40) {
+            const delta = absX >= absY ? dx : dy;
+            navigate(delta < 0 ? 1 : -1);
+            resetAutoplay();
+        }
+    });
+
+    updateProgress(0);
+    resetAutoplay();
+});
+
+// ================= Home R&D 3-Layer Tent Scroll Assembly =================
+document.addEventListener('DOMContentLoaded', function () {
+    const orbitSection = document.getElementById('rd-orbit');
+    const flyEl = document.getElementById('rd-tent-fly');
+    const innerEl = document.getElementById('rd-tent-inner');
+    const footprintEl = document.getElementById('rd-tent-footprint');
+    if (!orbitSection || !flyEl || !innerEl || !footprintEl) {
+        return;
+    }
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function updateTentAssembly() {
+        if (prefersReducedMotion.matches) {
+            flyEl.style.transform = 'translate3d(0, 0, 0)';
+            innerEl.style.transform = 'translate3d(0, 0, 0)';
+            footprintEl.style.transform = 'translate3d(0, 0, 0)';
+            return;
+        }
+
+        const rect = orbitSection.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        // 剛進入視窗上半部時 progress = 0（拆開），捲到區塊中後段時 progress = 1（完全疊合）
+        const start = vh * 0.55;
+        const end = -(rect.height - vh * 0.85);
+        const raw = (start - rect.top) / (start - end);
+        const progress = Math.max(0, Math.min(1, raw));
+        const spread = 1 - progress;
+        const maxOffset = window.innerWidth >= 1200 ? 200 : 96;
+
+        flyEl.style.transform = `translate3d(0, ${(-maxOffset * spread).toFixed(2)}px, 0)`;
+        innerEl.style.transform = 'translate3d(0, 0, 0)';
+        footprintEl.style.transform = `translate3d(0, ${(maxOffset * spread).toFixed(2)}px, 0)`;
+    }
+
+    if (window.lenis) {
+        window.lenis.on('scroll', updateTentAssembly);
+    } else {
+        window.addEventListener('scroll', updateTentAssembly, { passive: true });
+    }
+    window.addEventListener('resize', updateTentAssembly, { passive: true });
+    updateTentAssembly();
 });

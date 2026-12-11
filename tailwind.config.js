@@ -8,10 +8,10 @@ export default {
         './source/**/*.md',
         './config.php',
     ],
-    // 字級 token 一律保留，供 md:/lg: 變體與尚未用到的 class（對齊 Figma style）
+    // 字級 token 一律保留，供 md:/lg: 變體與尚未用到的 class（對齊 Figma style：d / h / b）
     safelist: [
         {
-            pattern: /^text-(cb|ch|eb|eh)[1-5]$/,
+            pattern: /^text-(d[1-2]|h[1-3]|b[1-3])$/,
             variants: ['md', 'lg'],
         },
     ],
@@ -21,20 +21,21 @@ export default {
             'lg': '1200px',
         },
         extend: {
+            // 色值對齊 Figma Local Color Styles（main1–3、gray1–5、bg）
             colors: {
-                main1: '#3A3835',
-                main2: '#6E9EAF',
-                main3: '#C9A96A',
-                gray5: '#252322',
-                gray4: '#666666',
+                main1: '#1B3A3A',        // Figma main1
+                'main1-deep': '#0F2626', // Figma 主按鈕 hover
+                main2: '#70ACB2',        // Figma main2
+                main3: '#E79A57',        // Figma main3
+                gray5: '#3F4748',        // Figma gray5
+                gray4: '#7B8788',        // Figma gray4
                 gray3: '#7B7C7D',
-                gray2: '#C0C0C0',
-                gray1: '#E6E4E4',
-                bg: '#F3F4F4',
+                gray2: '#C7C7C7',
+                gray1: '#E1E2E2',
+                bg: '#F2F1EE',           // Figma bg
             },
             fontFamily: {
-                sans: ['Poppins', 'Noto Sans TC', 'sans-serif'],
-                serif: ['Cormorant Infant', 'Noto Serif TC', 'serif'],
+                sans: ['Outfit', 'sans-serif'],
             },
         },
     },

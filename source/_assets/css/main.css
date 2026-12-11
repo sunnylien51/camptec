@@ -3,8 +3,8 @@
 @import 'tailwindcss/utilities';
 
 :root {
-  --font-sans: 'Poppins', 'Noto Sans TC', sans-serif;
-  --font-serif: 'Cormorant Infant', 'Noto Serif TC', serif;
+  /* 全站英文站，一律使用 Outfit（對齊 Figma Local Text Styles） */
+  --font-sans: 'Outfit', sans-serif;
 }
 
 @layer base {
@@ -16,40 +16,59 @@
 }
 
 @layer components {
-  /* ================= BUTTONS（按鈕系列，唯一來源）=================
-     規則：一顆按鈕只寫一個 btn-* class；要改尺寸再加 btn-sm / btn-lg。
-     新站不要另寫 .hero-btn / .xxx-btn 或一長串 inline 按鈕 class；
-     缺變體時依 .cursor/rules/buttons.mdc 先詢問，再加在這一區。
-     ------------------------------------------------------------
-     btn-primary        實心主色（main1 → hover main2）      淺底主要 CTA
-     btn-accent         實心強調色（main2 → hover main1）    次要 CTA／搭配 primary
-     btn-outline        main1 線框，hover 填滿               淺底次要動作
-     btn-outline-light  白線框，hover 填白                   深色底／圖片上
-     btn-icon           圓形線框 icon（40px）                社群、小工具
-     btn-icon-solid     圓形實心 icon（40px）                返回頂端等
-     btn-sm / btn-lg    尺寸修飾（只改 padding）
+  /* ================= BUTTONS =================
+     btn-primary        Primary Light：main1 實心，hover main1-deep      淺底主要 CTA（每區一顆）
+     btn-light          Primary Dark ：bg 米白實心，hover 白             深底主要 CTA
+     btn-outline        Outline Light：main1 線框，hover 實心            淺底次要動作
+     btn-outline-light  Outline Dark ：米白半透明線框，hover 米白實心     深底／圖片上次要動作
+     btn-text           Text Light   ：main1 底線連結，hover main3        淺底行內連結
+     btn-text-light     Text Dark    ：米白底線連結，hover main3          深底行內連結
+     btn-icon           圓形線框 icon（40px）                            社群、小工具
+     btn-icon-solid     圓形實心 icon（40px）                            返回頂端等
+     btn-sm / btn-lg    尺寸修飾（改高度與 padding）
   */
+
+  /* 膠囊按鈕：Figma 按鈕標籤為 Outfit Medium 12px、大寫、字距 0.12em */
   .btn-primary,
-  .btn-accent,
+  .btn-light,
   .btn-outline,
   .btn-outline-light {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-medium cursor-pointer transition-colors duration-300;
+    @apply inline-flex items-center justify-center gap-4 h-14 px-7 rounded-full font-sans text-xs font-medium leading-[1.4] uppercase tracking-[0.12em] cursor-pointer transition-colors duration-300;
   }
 
   .btn-primary {
-    @apply bg-main1 text-white hover:bg-main2;
+    @apply bg-main1 text-bg hover:bg-main1-deep;
   }
 
-  .btn-accent {
-    @apply bg-main2 text-white hover:bg-main1;
+  .btn-light {
+    @apply bg-bg text-main1 hover:bg-white;
+  }
+
+  .btn-outline,
+  .btn-outline-light {
+    @apply gap-2.5 border;
   }
 
   .btn-outline {
-    @apply border border-main1 text-main1 hover:bg-main1 hover:text-white;
+    @apply border-main1 text-main1 hover:bg-main1 hover:text-bg;
   }
 
   .btn-outline-light {
-    @apply border border-white text-white hover:bg-white hover:text-main1;
+    @apply border-bg/50 text-bg hover:bg-bg hover:text-main1;
+  }
+
+  /* 底線連結：沒有底色與圓角，hover 時底線與文字同變 main3 */
+  .btn-text,
+  .btn-text-light {
+    @apply inline-flex items-center gap-2.5 py-2.5 border-b font-sans text-xs font-medium leading-[1.4] uppercase tracking-[0.12em] cursor-pointer transition-colors duration-300;
+  }
+
+  .btn-text {
+    @apply border-main1/30 text-main1 hover:border-main3 hover:text-main3;
+  }
+
+  .btn-text-light {
+    @apply border-bg/30 text-bg hover:border-main3 hover:text-main3;
   }
 
   .btn-icon,
@@ -65,19 +84,21 @@
     @apply bg-main1 text-white hover:bg-main2;
   }
 
-  /* 尺寸修飾：放在變體之後，才能覆蓋預設 padding */
+  /* 尺寸修飾：放在變體之後，才能覆蓋預設高度與 padding */
   .btn-sm {
-    @apply px-4 py-2;
+    @apply h-11 px-5;
   }
 
   .btn-lg {
-    @apply px-8 py-4;
+    @apply h-16 px-9;
   }
 
   .btn-primary:focus-visible,
-  .btn-accent:focus-visible,
+  .btn-light:focus-visible,
   .btn-outline:focus-visible,
   .btn-outline-light:focus-visible,
+  .btn-text:focus-visible,
+  .btn-text-light:focus-visible,
   .btn-icon:focus-visible,
   .btn-icon-solid:focus-visible {
     outline: 2px solid theme('colors.main2');
@@ -86,9 +107,11 @@
 
   /* AOS 會寫 inline transition-duration，進場完成後把按鈕過渡改回來（蘭頓站踩過的坑） */
   .btn-primary.aos-animate,
-  .btn-accent.aos-animate,
+  .btn-light.aos-animate,
   .btn-outline.aos-animate,
   .btn-outline-light.aos-animate,
+  .btn-text.aos-animate,
+  .btn-text-light.aos-animate,
   .btn-icon.aos-animate,
   .btn-icon-solid.aos-animate {
     transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
@@ -195,7 +218,7 @@
     width: 100%;
     margin-left: auto;
     margin-right: auto;
-    
+
     /* 799px 以下 (預設行動版邊距) */
     padding-left: 1.5rem;
     padding-right: 1.5rem;
@@ -229,177 +252,115 @@
     }
   }
 
-  /* ================= 字級 token（對齊 Figma style 命名）=================
-     cb 中文內文 / ch 中文標題 / eb 英文內文 / eh 英文標題
-     大標內建手機 → 平板 → 桌機；數值依各站 Figma 調整，不要另寫字級 class。 */
+  /* ================= 字級 token（對齊 Figma Local Text Styles）=================
+     全站英文站，一律使用 Outfit；命名：d（display）／h（heading）／b（body）。
+     桌機數值直接取自 Figma Local Text Styles；大標內建手機 → 平板 → 桌機響應式。 */
 
-  /* ---- ch 中文標題（明體／襯線）---- */
-  .text-ch1 {
-    font-family: var(--font-serif);
-    font-size: 36px;
+  /* ---- d Display ---- */
+  .text-d1 {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+
+    @screen md {
+      font-size: 72px;
+    }
+
+    @screen lg {
+      font-size: 100px;
+    }
+  }
+
+  .text-d2 {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 40px;
     line-height: 1.15;
-    letter-spacing: 0.05em;
+    letter-spacing: 0;
 
     @screen md {
-      font-size: 48px;
-      line-height: 1.1;
+      font-size: 60px;
     }
 
     @screen lg {
-      font-size: 66px;
-      line-height: 1.05;
+      font-size: 80px;
     }
   }
 
-  .text-ch2 {
-    font-family: var(--font-serif);
-    font-size: 28px;
-    line-height: 1.35;
-    letter-spacing: 0.06em;
-
-    @screen md {
-      font-size: 34px;
-    }
-
-    @screen lg {
-      font-size: 40px;
-      line-height: 1.4;
-    }
-  }
-
-  .text-ch3 {
-    font-family: var(--font-serif);
-    font-size: 24px;
-    line-height: 1.4;
-    letter-spacing: 0.06em;
-
-    @screen md {
-      font-size: 28px;
-    }
-
-    @screen lg {
-      font-size: 32px;
-    }
-  }
-
-  .text-ch4 {
-    font-family: var(--font-serif);
-    font-size: 24px;
-    line-height: 1.5;
-    letter-spacing: 0.06em;
-  }
-
-  .text-ch5 {
-    font-family: var(--font-serif);
-    font-size: 20px;
-    line-height: 1.5;
-    letter-spacing: 0.06em;
-  }
-
-  /* ---- cb 中文內文（黑體／無襯線）---- */
-  .text-cb1 {
+  /* ---- h Heading ---- */
+  .text-h1 {
     font-family: var(--font-sans);
-    font-size: 18px;
-    line-height: 1.8;
-    letter-spacing: 0.06em;
-  }
-
-  .text-cb2 {
-    font-family: var(--font-sans);
-    font-size: 16px;
-    line-height: 1.9;
-    letter-spacing: 0.06em;
-  }
-
-  .text-cb3 {
-    font-family: var(--font-sans);
-    font-size: 13px;
-    line-height: 1.6;
-    letter-spacing: 0.1em;
-  }
-
-  /* ---- eh 英文標題（襯線）---- */
-  .text-eh1 {
-    font-family: var(--font-serif);
     font-weight: 400;
     font-size: 36px;
-    line-height: 1.15;
-    letter-spacing: 0.02em;
+    line-height: 1.2;
+    letter-spacing: 0;
 
     @screen md {
       font-size: 48px;
-      line-height: 1.1;
     }
 
     @screen lg {
-      font-size: 64px;
-      line-height: 1.05;
+      font-size: 60px;
     }
   }
 
-  .text-eh2 {
-    font-family: var(--font-serif);
+  .text-h2 {
+    font-family: var(--font-sans);
     font-weight: 400;
     font-size: 32px;
-    line-height: 1.2;
-    letter-spacing: 0.02em;
+    line-height: 1.1;
+    letter-spacing: 0;
 
     @screen md {
       font-size: 40px;
     }
 
     @screen lg {
-      font-size: 48px;
-      line-height: 1.1;
+      font-size: 50px;
     }
   }
 
-  .text-eh3 {
-    font-family: var(--font-serif);
+  .text-h3 {
+    font-family: var(--font-sans);
     font-weight: 400;
-    font-size: 28px;
-    line-height: 1.3;
-    letter-spacing: 0.02em;
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: 0;
 
     @screen md {
-      font-size: 32px;
+      font-size: 25px;
     }
 
     @screen lg {
-      font-size: 36px;
+      font-size: 28px;
     }
   }
 
-  .text-eh4 {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: 24px;
-    line-height: 1.5;
-    letter-spacing: 0.02em;
-  }
-
-  /* ---- eb 英文內文（無襯線）---- */
-  .text-eb1 {
+  /* ---- b Body ---- */
+  .text-b1 {
     font-family: var(--font-sans);
     font-weight: 400;
     font-size: 18px;
     line-height: 1.6;
-    letter-spacing: 0.06em;
+    letter-spacing: 0;
   }
 
-  .text-eb2 {
+  .text-b2 {
     font-family: var(--font-sans);
     font-weight: 400;
     font-size: 16px;
-    line-height: 1.6;
-    letter-spacing: 0.06em;
+    line-height: 1.65;
+    letter-spacing: 0;
   }
 
-  .text-eb3 {
+  .text-b3 {
     font-family: var(--font-sans);
-    font-weight: 400;
-    font-size: 13px;
-    line-height: 1.5;
-    letter-spacing: 0.06em;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
 }

@@ -5,18 +5,18 @@ alwaysApply: true
 
 # 母版共通約定
 
-## 字級 token（對齊 Figma style，定義在 `source/_assets/css/main.css`）
+## 字級 token（對齊 Figma Local Text Styles，定義在 `source/_assets/css/main.css`）
+
+本站為全英文站，一律使用 Outfit 字型，命名對齊 Figma：
 
 | 前綴 | 意義 | 範圍 |
 | ---- | ---- | ---- |
-| `cb` | 中文內文 | `text-cb1`…`cb3` |
-| `ch` | 中文標題 | `text-ch1`…`ch5` |
-| `eb` | 英文內文 | `text-eb1`…`eb3` |
-| `eh` | 英文標題 | `text-eh1`…`eh4` |
+| `d` | Display 大展示標題 | `text-d1`…`d2` |
+| `h` | Heading 標題 | `text-h1`…`h3` |
+| `b` | Body 內文／標籤 | `text-b1`…`b3` |
 
-- 數值依各站 Figma 調整，**名稱不變**；新站先改 main.css 該區，不另寫字級 class。
-- 響應式可直接寫 `md:text-ch2`、`lg:text-eh1`（`tailwind.config.js` 已 safelist）。
-- 不使用 `text-b*`、`text-h*` 舊命名。
+- 數值依 Figma Local Text Styles 調整，不另寫字級 class。
+- 響應式可直接寫 `md:text-h2`、`lg:text-d1`（`tailwind.config.js` 已 safelist）。
 - 稿上字級對不上任何 token：先問使用者，不要原樣貼固定 px。
 
 ## 連結與圖檔

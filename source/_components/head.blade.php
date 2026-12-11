@@ -20,7 +20,7 @@
 <meta property="og:image" content="{{ $siteUrl }}{{ $page->ogImage ?? '/images/og.jpg' }}">
 @endif
 <meta property="og:type" content="website">
-<meta property="og:locale" content="zh_TW">
+<meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="{{ $page->siteName }}">
 <meta property="og:title" content="{{ $pageTitle }}">
 <meta property="og:description" content="{{ $pageDescription }}">
@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {{-- 字重精簡：常用 400/500/600/700；新站若 Figma 還要 italic 再加回來 --}}
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <link href="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.css" rel="stylesheet" />
 @if ($useSwiper)
@@ -47,11 +47,11 @@
 
 @viteRefresh()
 <link rel="stylesheet" href="{{ vite('source/_assets/css/main.css', '/static') }}">
-<script defer type="module" src="{{ vite('source/_assets/js/main.js', '/static') }}"></script>
 
 {{-- CDN 一律鎖版 + defer，避免 @latest 某天改壞全站、並減少阻塞 --}}
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.474.0/dist/umd/lucide.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
 @if ($useSwiper)
 <script defer src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
 @endif
@@ -61,3 +61,5 @@
 @if ($useLenis)
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
 @endif
+
+<script defer type="module" src="{{ vite('source/_assets/js/main.js', '/static') }}"></script>
