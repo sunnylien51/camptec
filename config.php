@@ -122,6 +122,44 @@ return [
         ],
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | 首頁 Strengths 手風琴（01–05）
+    |--------------------------------------------------------------------------
+    */
+    'strengthItems' => [
+        [
+            'num' => '01',
+            'title' => 'Company History',
+            'desc' => 'Founded in 1952, we share seven decades of practical insight across design, materials, sampling, and mass production—offering free technical consultations to optimize your products from day one.',
+            'image' => '/images/rd3.webp',
+        ],
+        [
+            'num' => '02',
+            'title' => 'Company Scale',
+            'desc' => 'With 100% Vietnam-owned manufacturing facilities and over 400,000 tents produced annually, we deliver consistent quality and scalable capacity for global outdoor brands.',
+            'image' => '/images/about_index.jpg',
+        ],
+        [
+            'num' => '03',
+            'title' => 'Designated Business Team',
+            'desc' => 'Each partner is supported by a dedicated account and engineering team ensuring clear communication, fast sampling turnaround, and seamless production tracking.',
+            'image' => '/images/rd1.webp',
+        ],
+        [
+            'num' => '04',
+            'title' => 'Lowest TCO',
+            'desc' => 'Vertical material sourcing, optimized pattern efficiency, and lean Vietnam manufacturing work together to lower your total cost of ownership without compromising performance.',
+            'image' => '/images/rd2.webp',
+        ],
+        [
+            'num' => '05',
+            'title' => 'Respect for People',
+            'desc' => 'We uphold ethical labor standards, safe working environments, and long-term employee welfare—building a stable, experienced workforce dedicated to craftsmanship.',
+            'image' => '/images/rd4.webp',
+        ],
+    ],
+
     'isActive' => function ($page, $path) {
         $current = trim($page->getPath(), '/');
         $target = trim($path, '/');

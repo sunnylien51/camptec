@@ -381,3 +381,69 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener('resize', updateTentAssembly, { passive: true });
     updateTentAssembly();
 });
+
+// ================= Home Strengths Accordion =================
+document.addEventListener('DOMContentLoaded', function () {
+    const accordion = document.getElementById('strengths-accordion');
+    if (!accordion) {
+        return;
+    }
+
+    const items = Array.from(accordion.querySelectorAll('.strength-item'));
+
+    function setActive(activeIndex) {
+        items.forEach((item, idx) => {
+            const isOpen = idx === activeIndex;
+            const bar = item.querySelector('.strength-bar');
+            const num = item.querySelector('.strength-num');
+            const status = item.querySelector('.strength-status');
+            const plus = item.querySelector('.strength-plus');
+            const title = item.querySelector('.strength-title');
+            const body = item.querySelector('.strength-body');
+
+            item.classList.toggle('is-open', isOpen);
+            item.classList.toggle('lg:flex-[2.2]', isOpen);
+            item.classList.toggle('lg:pr-8', isOpen);
+            item.classList.toggle('lg:pl-6', isOpen && idx > 0);
+            item.classList.toggle('lg:flex-1', !isOpen);
+            item.classList.toggle('lg:px-5', !isOpen);
+            item.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+            if (bar) {
+                bar.classList.toggle('bg-main3', isOpen);
+                bar.classList.toggle('bg-main1/90', !isOpen);
+            }
+            if (num) {
+                num.classList.toggle('text-main3', isOpen);
+                num.classList.toggle('text-main2', !isOpen);
+            }
+            if (status) {
+                status.classList.toggle('hidden', !isOpen);
+            }
+            if (plus) {
+                plus.classList.toggle('hidden', isOpen);
+            }
+            if (title) {
+                title.classList.toggle('text-h2', isOpen);
+                title.classList.toggle('lg:text-[44px]', isOpen);
+                title.classList.toggle('leading-[1.12]', isOpen);
+                title.classList.toggle('text-h3', !isOpen);
+                title.classList.toggle('leading-[1.15]', !isOpen);
+            }
+            if (body) {
+                body.classList.toggle('hidden', !isOpen);
+                body.classList.toggle('flex', isOpen);
+            }
+        });
+    }
+
+    items.forEach((item, idx) => {
+        item.addEventListener('click', () => setActive(idx));
+        item.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setActive(idx);
+            }
+        });
+    });
+});
