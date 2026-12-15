@@ -26,7 +26,7 @@ export default {
                 main1: '#1B3A3A',        // Figma main1
                 'main1-deep': '#0F2626', // Figma 主按鈕 hover
                 main2: '#70ACB2',        // Figma main2
-                main3: '#E79A57',        // Figma main3
+                main3: '#F4BF3A',        // Figma main3
                 gray5: '#3F4748',        // Figma gray5
                 gray4: '#7B8788',        // Figma gray4
                 gray3: '#7B7C7D',

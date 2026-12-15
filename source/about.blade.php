@@ -1,19 +1,120 @@
 ---
-title: 關於我們
-description: 關於我們
+title: About Camptec
+description: Engineering and building high-performance tents for over 70 years.
 ---
 @extends('_layouts.main')
 
 @section('body')
+@php
+    $aboutPage = $page->asArray($page->aboutPage ?? []);
+    $banner = $page->asArray($aboutPage['banner'] ?? []);
+    $heritage = $page->asArray($aboutPage['heritage'] ?? []);
+    $hq = $page->asArray($aboutPage['hq'] ?? []);
+    $aboutStats = array_map(
+        fn ($item) => $page->asArray($item),
+        $page->asArray($page->aboutStats ?? [])
+    );
+@endphp
+
     @include('_components.page-banner', [
-        'enTitle' => 'ABOUT',
-        'zhTitle' => '關於我們',
-        'crumbs' => [['name' => '關於我們']],
+        'title' => $banner['title'] ?? 'About Camptec',
+        'intro' => $banner['intro'] ?? '',
+        'image' => $banner['image'] ?? '/images/banner-about.jpg',
+        'imageAlt' => $banner['imageAlt'] ?? 'Camptec team at work',
+        'crumbs' => [['name' => 'About']],
+        'showScroll' => true,
+        'paperEdge' => 'bg',
     ])
 
-    <section class="layout-grid inner-page-padding">
-        <div class="max-w-3xl flex flex-col gap-6" data-aos="fade-up">
-            <p class="text-cb2 text-gray4">在此放入關於我們的內容。複製此頁作為其他內頁的起點，並依需求調整 page-banner 的標題與麵包屑。</p>
+    {{-- ----------------------------------------------------------------------
+         ★ SECTION · About manifesto - 品牌沿革與核心能力
+         ---------------------------------------------------------------------- --}}
+    <section id="content" class="relative z-[2] w-full bg-bg pt-16 md:pt-20 lg:pt-[120px] pb-20 md:pb-28 lg:pb-[180px]">
+        <div class="layout-grid gap-y-16 md:gap-y-20 lg:gap-y-[160px]">
+            {{-- Head + body --}}
+            <div class="col-span-12 flex flex-col gap-12 md:gap-16 lg:gap-20">
+                <div class="flex flex-col gap-8 md:gap-10 items-start max-w-[950px]">
+                    <div class="flex items-center gap-2" data-aos="fade-up">
+                        <span class="w-10 h-px bg-main2" aria-hidden="true"></span>
+                        <span class="text-b3 text-main2">{{ $heritage['eyebrow'] ?? 'Brand Heritage & Core Competency' }}</span>
+                    </div>
+                    <h2 class="text-h2 text-main1" data-aos="fade-up" data-aos-delay="50">
+                        {{ $heritage['title'] ?? '' }}
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10" data-aos="fade-up" data-aos-delay="100">
+                    <div class="hidden lg:block" aria-hidden="true"></div>
+                    <div class="flex gap-6 md:gap-8 items-stretch">
+                        <div class="w-0.5 shrink-0 bg-main3 self-stretch" aria-hidden="true"></div>
+                        <p class="text-b1 text-main1/85 min-w-0">{{ $heritage['body'] ?? '' }}</p>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Numbers（圖片左緣對齊 12 欄第 6 條線） --}}
+            <div id="about-stats" class="col-span-12 relative" data-aos="fade-up">
+                <div class="pointer-events-none absolute inset-0 z-20 hidden md:grid md:grid-cols-12 md:gap-x-8 lg:gap-x-10 md:items-start">
+                    <div class="md:col-start-7 md:col-span-3 about-stats-photo relative sticky top-[calc(50vh-91px)] w-[200px] lg:w-[240px] max-w-full aspect-[260/182] h-auto shrink-0 overflow-hidden shadow-[0_12px_40px_rgba(27,58,58,0.15)]">
+                        @foreach ($aboutStats as $index => $row)
+                            <img
+                                src="{{ $row['image'] }}"
+                                alt="{{ $row['alt'] }}"
+                                data-about-photo="{{ $index }}"
+                                class="about-stats-photo-img absolute inset-0 w-full h-full object-cover object-center {{ $index === 0 ? 'is-active' : '' }}"
+                            >
+                        @endforeach
+                    </div>
+                </div>
+
+                <div class="relative z-10 flex flex-col w-full">
+                    @foreach ($aboutStats as $index => $row)
+                        <div
+                            class="about-stats-row border-t border-main1/20 py-5 md:py-6 lg:py-7 grid grid-cols-1 md:grid-cols-12 md:gap-x-8 lg:gap-x-10 md:items-center {{ $index === 0 ? 'is-active' : '' }}"
+                            data-about-row="{{ $index }}"
+                        >
+                            <div class="md:col-span-5 flex flex-wrap md:flex-nowrap items-start gap-x-3 gap-y-1 md:gap-x-3 lg:gap-x-4 min-w-0">
+                                <span class="about-stats-serial text-b3 text-main2 shrink-0 w-5 md:w-8 lg:w-[60px] pt-3">{{ $index + 1 }}</span>
+                                <span class="about-stats-num text-d1 text-main1 whitespace-nowrap">{{ $row['num'] }}</span>
+                                <span class="about-stats-label text-b3 text-main2 shrink-0 whitespace-nowrap pt-3 ml-auto md:ml-0">{{ $row['label'] }}</span>
+                            </div>
+                            <div class="hidden md:block md:col-start-7 md:col-span-3 min-w-0" aria-hidden="true"></div>
+                            <p class="about-stats-desc text-b2 text-main1 md:col-start-10 md:col-span-4 mt-3 md:mt-0 min-w-0">{{ $row['desc'] }}</p>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+            {{-- ----------------------------------------------------------------------
+                 ★ SECTION · Taiwan HQ - 台灣總部
+                 ---------------------------------------------------------------------- --}}
+            <div class="col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-x-10 lg:gap-y-0 items-start">
+                <div class="lg:col-span-5 relative overflow-hidden aspect-[510/425] lg:aspect-auto lg:h-[425px]" data-aos="fade-right">
+                    <img
+                        src="{{ $hq['image'] ?? '/images/about-hq.jpg' }}"
+                        alt="{{ $hq['imageAlt'] ?? 'Taiwan headquarters area' }}"
+                        class="absolute inset-0 w-full h-full object-cover object-center"
+                    >
+                    <div class="absolute inset-0 bg-main1/20" aria-hidden="true"></div>
+                </div>
+
+                <div class="lg:col-start-7 lg:col-span-6 flex flex-col gap-6 md:gap-8 items-start min-w-0">
+                    <div class="flex flex-col gap-8 md:gap-10 items-start w-full">
+                        <div class="flex items-center gap-2" data-aos="fade-up">
+                            <span class="w-10 h-px bg-main2" aria-hidden="true"></span>
+                            <span class="text-b3 text-main2">{{ $hq['eyebrow'] ?? 'Taiwan HQ' }}</span>
+                        </div>
+                        <h2 class="text-h2 text-main1" data-aos="fade-up" data-aos-delay="50">
+                            {{ $hq['title'] ?? '' }}
+                        </h2>
+                    </div>
+                    <p class="text-b2 text-main1/80" data-aos="fade-up" data-aos-delay="100">
+                        {{ $hq['body'] ?? '' }}
+                    </p>
+                </div>
+            </div>
         </div>
     </section>
+
+    @include('_components.page-cta', ['exclude' => 'about'])
 @endsection

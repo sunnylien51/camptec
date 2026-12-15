@@ -28,12 +28,17 @@
      btn-sm / btn-lg    尺寸修飾（改高度與 padding）
   */
 
-  /* 膠囊按鈕：Figma 按鈕標籤為 Outfit Medium 12px、大寫、字距 0.12em */
+  /* 膠囊按鈕：Figma 按鈕標籤為 Outfit Medium 12px、大寫、字距 0.12em；hover 微增左右 padding */
   .btn-primary,
   .btn-light,
   .btn-outline,
   .btn-outline-light {
-    @apply inline-flex items-center justify-center gap-4 h-14 px-7 rounded-full font-sans text-xs font-medium leading-[1.4] uppercase tracking-[0.12em] cursor-pointer transition-colors duration-300;
+    @apply inline-flex items-center justify-center gap-4 h-14 px-7 rounded-full font-sans text-xs font-medium leading-[1.4] uppercase tracking-[0.12em] cursor-pointer;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease,
+      padding 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .btn-primary {
@@ -57,31 +62,41 @@
     @apply border-bg/50 text-bg hover:bg-bg hover:text-main1;
   }
 
-  /* 底線連結：沒有底色與圓角，hover 時底線與文字同變 main3 */
+  /* 底線連結：沒有底色與圓角，hover 時底線與文字同變 main3；字距微增讓視覺略寬 */
   .btn-text,
   .btn-text-light {
-    @apply inline-flex items-center gap-2.5 py-2.5 border-b font-sans text-xs font-medium leading-[1.4] uppercase tracking-[0.12em] cursor-pointer transition-colors duration-300;
+    @apply inline-flex items-center gap-2.5 py-2.5 border-b font-sans text-xs font-medium leading-[1.4] uppercase tracking-[0.12em] cursor-pointer;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease,
+      letter-spacing 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .btn-text {
-    @apply border-main1/30 text-main1 hover:border-main3 hover:text-main3;
+    @apply border-main1/30 text-main1 hover:border-main3 hover:text-main3 hover:tracking-[0.16em];
   }
 
   .btn-text-light {
-    @apply border-bg/30 text-bg hover:border-main3 hover:text-main3;
+    @apply border-bg/30 text-bg hover:border-main3 hover:text-main3 hover:tracking-[0.16em];
   }
 
   .btn-icon,
   .btn-icon-solid {
-    @apply inline-flex items-center justify-center w-10 h-10 rounded-full cursor-pointer transition-colors duration-300;
+    @apply inline-flex items-center justify-center w-12 h-12 rounded-full cursor-pointer;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease,
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .btn-icon {
-    @apply border border-gray1 text-main1 hover:bg-main1 hover:text-white;
+    @apply border border-gray2 text-main1 hover:bg-main1 hover:text-white hover:scale-105 group-hover:bg-main1 group-hover:text-white group-hover:border-main1;
   }
 
   .btn-icon-solid {
-    @apply bg-main1 text-white hover:bg-main2;
+    @apply bg-main1 text-white hover:bg-main2 hover:scale-105;
   }
 
   /* 尺寸修飾：放在變體之後，才能覆蓋預設高度與 padding */
@@ -91,6 +106,22 @@
 
   .btn-lg {
     @apply h-16 px-9;
+  }
+
+  /* hover 微變寬：預設／sm／lg 各加一檔 padding（須在尺寸修飾之後） */
+  .btn-primary:hover,
+  .btn-light:hover,
+  .btn-outline:hover,
+  .btn-outline-light:hover {
+    @apply px-8;
+  }
+
+  .btn-sm:hover {
+    @apply px-6;
+  }
+
+  .btn-lg:hover {
+    @apply px-10;
   }
 
   .btn-primary:focus-visible,
@@ -114,11 +145,17 @@
   .btn-text-light.aos-animate,
   .btn-icon.aos-animate,
   .btn-icon-solid.aos-animate {
-    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease,
+      padding 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      letter-spacing 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
 
   .nav-link {
-    @apply relative py-1.5 lg:py-2 text-main1 font-medium transition-colors hover:text-main2 flex items-center gap-1;
+    @apply relative py-1.5 lg:py-0 text-main1 font-medium transition-colors hover:text-main2 flex items-center gap-1;
     font-size: 16px;
     line-height: 1.9;
     letter-spacing: 0.06em;
@@ -210,29 +247,214 @@
     opacity: 1;
     transform: translateX(2px);
   }
+
+  /* ================= STRENGTHS（左 sticky 標題 + 右 index rows）================= */
+  .strength-row {
+    border-top: 1px solid rgba(27, 58, 58, 0.18);
+  }
+  .strength-row:last-child {
+    border-bottom: 1px solid rgba(27, 58, 58, 0.18);
+  }
+
+  /* ================= About Stats（數字列 + sticky 換圖）================= */
+  /* 手機：列都保持可讀；平板／桌機有 sticky 換圖時才淡出非作用列 */
+  .about-stats-row {
+    opacity: 1;
+    transition: opacity 0.45s ease;
+  }
+  @screen md {
+    .about-stats-row {
+      opacity: 0.34;
+    }
+    .about-stats-row.is-active {
+      opacity: 1;
+    }
+  }
+  .about-stats-photo-img {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .about-stats-photo-img.is-active {
+    opacity: 1;
+  }
+
+  /* ================= Services Band V2（單條底部進度；轉場交給 GSAP）================= */
+  .services-progress {
+    position: relative;
+    height: 2px;
+    background-color: rgba(242, 241, 238, 0.22);
+    overflow: hidden;
+  }
+  .services-progress-fill {
+    position: absolute;
+    inset: 0;
+    background-color: theme('colors.main3');
+    transform: scaleX(0);
+    transform-origin: left center;
+    will-change: transform;
+    /* 進度由 GSAP 驅動，避免 CSS transition 搶插值造成突跳 */
+  }
+  .services-tabs-viewport {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .services-tabs-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* 手機選單：左緣弧形（由 clip-path 控制；桌機清掉） */
+  .nav-menu-slide {
+    clip-path: ellipse(0% 70% at 100% 50%);
+  }
+  @screen lg {
+    .nav-menu-slide {
+      clip-path: none;
+    }
+  }
+
+  /* ================= Paper edge（扁條 → 滾動變弧）=================
+     預設掛淺色區頂；data-anchor=bottom 掛深色區底（蓋過色遮）
+     與下方重疊量由 JS inline transform 控制（約 12px） */
+  .paper-edge {
+    z-index: 1;
+  }
+  .paper-edge[data-anchor='bottom'] {
+    z-index: 20;
+  }
+  .paper-edge svg {
+    will-change: height;
+    display: block;
+  }
+
+  /* ================= Section Arc（區塊弧形往上疊，語感對齊手機選單 ellipse）=================
+     結構：負 margin 往上疊 + 頂部橢圓 lip；進場用 clip-path ellipse 由中心拉開（JS） */
+  .section-arc {
+    --section-arc-depth: 56px;
+    position: relative;
+    z-index: var(--section-arc-z, 1);
+    margin-top: calc(var(--section-arc-depth) * -1);
+    padding-top: calc(var(--section-arc-depth) + 4rem);
+    clip-path: ellipse(16% 0% at 50% 0%);
+    will-change: clip-path;
+    box-shadow: 0 -18px 40px rgba(27, 58, 58, 0.08);
+  }
+  @screen md {
+    .section-arc {
+      --section-arc-depth: 72px;
+      padding-top: calc(var(--section-arc-depth) + 5rem);
+    }
+  }
+  @screen lg {
+    .section-arc {
+      --section-arc-depth: 88px;
+      padding-top: calc(var(--section-arc-depth) + 6.5rem);
+    }
+  }
+  .section-arc.is-arc-open {
+    clip-path: ellipse(145% 105% at 50% 0%);
+  }
+  .section-arc__lip {
+    position: absolute;
+    left: -12%;
+    width: 124%;
+    top: calc(var(--section-arc-depth) * -0.55);
+    height: calc(var(--section-arc-depth) * 1.35);
+    background-color: inherit;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .section-arc > *:not(.section-arc__lip) {
+    position: relative;
+    z-index: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .section-arc {
+      clip-path: none;
+    }
+  }
+  .services-tab-num,
+  .services-tab-label {
+    color: rgba(242, 241, 238, 0.5);
+    transition: color 0.25s ease;
+  }
+  .services-tab.is-active .services-tab-num {
+    color: theme('colors.main3');
+  }
+  .services-tab.is-active .services-tab-label {
+    color: theme('colors.bg');
+  }
+  .services-tab:not(.is-active):hover .services-tab-num,
+  .services-tab:not(.is-active):hover .services-tab-label {
+    color: rgba(242, 241, 238, 0.85);
+  }
 }
 
 @layer utilities {
+  /*
+    全站 12 欄格線（對齊 Figma 排版師 B）
+    - 桌機：12 欄、欄間距 40px；左右 padding 80px、max 1440
+    - 欄距語彙：相鄰 = 40px；空一欄 = 150px（70 + 40 + 40）
+    - 子元素用 col-span-* / col-start-*；整列用 col-span-12
+  */
   .layout-grid {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
     width: 100%;
     margin-left: auto;
     margin-right: auto;
-
-    /* 799px 以下 (預設行動版邊距) */
     padding-left: 1.5rem;
     padding-right: 1.5rem;
 
-    /* 800px - 1199px 平板 */
     @screen md {
       padding-left: 3rem;
       padding-right: 3rem;
     }
 
-    /* 1200px 以上 桌機 */
     @screen lg {
-      padding-left: 4.5rem;
-      padding-right: 4.5rem;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 40px;
+      padding-left: 5rem;
+      padding-right: 5rem;
+      max-width: 1440px;
+    }
+  }
+
+  /*
+    手機／平板：一律整列（避免 col-span-12 在單欄格線撐出隱形欄）。
+    桌機：不要重置 grid-column，否則會蓋過 lg:col-span-*（specificity 較高）。
+    未標 col-* 的子元素在桌機仍整列。
+  */
+  @media (max-width: 1199.98px) {
+    .layout-grid > * {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @screen lg {
+    .layout-grid > *:not([class*='col-span']):not([class*='col-start']) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* Nav／需橫向 flex 的列：仍吃 layout-grid 的寬與邊距，內部改 flex */
+  .layout-grid-bar {
+    display: flex;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+
+    @screen md {
+      padding-left: 3rem;
+      padding-right: 3rem;
+    }
+
+    @screen lg {
+      padding-left: 5rem;
+      padding-right: 5rem;
       max-width: 1440px;
     }
   }
@@ -259,24 +481,24 @@
   /* ---- d Display ---- */
   .text-d1 {
     font-family: var(--font-sans);
-    font-weight: 400;
-    font-size: 48px;
+    font-weight: 300;
+    font-size: 44px;
     line-height: 1;
     letter-spacing: -0.01em;
 
     @screen md {
-      font-size: 72px;
+      font-size: 66px;
     }
 
     @screen lg {
-      font-size: 100px;
+      font-size: 90px;
     }
   }
 
   .text-d2 {
     font-family: var(--font-sans);
     font-weight: 400;
-    font-size: 40px;
+    font-size: 36px;
     line-height: 1.15;
     letter-spacing: 0;
 
@@ -294,7 +516,7 @@
     font-family: var(--font-sans);
     font-weight: 400;
     font-size: 36px;
-    line-height: 1.2;
+    line-height: 1.1;
     letter-spacing: 0;
 
     @screen md {
@@ -310,8 +532,8 @@
     font-family: var(--font-sans);
     font-weight: 400;
     font-size: 32px;
-    line-height: 1.1;
-    letter-spacing: 0;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
 
     @screen md {
       font-size: 40px;
@@ -326,7 +548,7 @@
     font-family: var(--font-sans);
     font-weight: 400;
     font-size: 22px;
-    line-height: 1.2;
+    line-height: 1.5;
     letter-spacing: 0;
 
     @screen md {
