@@ -25,10 +25,10 @@
 
     <div class="layout-grid gap-y-12 md:gap-y-14 lg:gap-y-16">
         <div class="col-span-12 flex flex-col gap-10 md:gap-12 lg:gap-16">
-            <div class="flex flex-col gap-8 md:gap-10 items-start max-w-[950px]">
-                <div class="flex items-center gap-2" data-aos="fade-up">
-                    <span class="w-10 h-px bg-main2" aria-hidden="true"></span>
-                    <span class="text-b3 text-main2">{{ $eyebrow }}</span>
+            <div class="section-head section-head--narrow">
+                <div class="section-eyebrow" data-aos="fade-up">
+                    <span class="section-eyebrow-line" aria-hidden="true"></span>
+                    <span>{{ $eyebrow }}</span>
                 </div>
                 <h2 class="text-h1 text-main1" data-aos="fade-up" data-aos-delay="50">
                     {{ $title }}

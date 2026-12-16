@@ -38,10 +38,10 @@ description: An extension of your in-house R&D team, from concept to production-
 
         <div class="layout-grid gap-y-16 md:gap-y-20 lg:gap-y-[160px]">
             <div class="col-span-12 flex flex-col gap-12 md:gap-16 lg:gap-16">
-                <div class="flex flex-col gap-8 md:gap-10 items-start max-w-[1030px]">
-                    <div class="flex items-center gap-2" data-aos="fade-up">
-                        <span class="w-10 h-px bg-main2" aria-hidden="true"></span>
-                        <span class="text-b3 text-main2">{{ $intro['eyebrow'] ?? 'Technical Capabilities' }}</span>
+                <div class="section-head section-head--narrow">
+                    <div class="section-eyebrow" data-aos="fade-up">
+                        <span class="section-eyebrow-line" aria-hidden="true"></span>
+                        <span>{{ $intro['eyebrow'] ?? 'Technical Capabilities' }}</span>
                     </div>
                     <h2 class="text-h1 text-main1" data-aos="fade-up" data-aos-delay="50">
                         {{ $intro['title'] ?? '' }}
@@ -86,13 +86,13 @@ description: An extension of your in-house R&D team, from concept to production-
 
         <div class="layout-grid">
             <div class="col-span-12 flex flex-col gap-12 md:gap-14 lg:gap-16">
-                <div class="flex flex-col gap-8 md:gap-10 items-start w-full">
-                    <div class="flex items-center gap-2" data-aos="fade-up">
-                        <span class="w-10 h-px bg-main2" aria-hidden="true"></span>
-                        <span class="text-b3 text-main2">{{ $sourcing['eyebrow'] ?? 'Material Sourcing' }}</span>
+                <div class="section-head w-full">
+                    <div class="section-eyebrow" data-aos="fade-up">
+                        <span class="section-eyebrow-line" aria-hidden="true"></span>
+                        <span>{{ $sourcing['eyebrow'] ?? 'Material Sourcing' }}</span>
                     </div>
 
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center w-full" data-aos="fade-up" data-aos-delay="50">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-start w-full" data-aos="fade-up" data-aos-delay="50">
                         <h2 class="text-h1 text-bg">{{ $sourcing['title'] ?? '' }}</h2>
                         <p class="text-b1 text-bg/75">{{ $sourcing['body'] ?? '' }}</p>
                     </div>
@@ -117,10 +117,10 @@ description: An extension of your in-house R&D team, from concept to production-
 
         <div class="layout-grid gap-y-12 md:gap-y-16 lg:gap-y-20">
             <div class="col-span-12 flex flex-col gap-12 md:gap-16 lg:gap-20">
-                <div class="flex flex-col gap-8 md:gap-10 items-start max-w-[1030px]">
-                    <div class="flex items-center gap-2" data-aos="fade-up">
-                        <span class="w-10 h-px bg-main2" aria-hidden="true"></span>
-                        <span class="text-b3 text-main2">{{ $collaboration['eyebrow'] ?? 'IP Confidentiality' }}</span>
+                <div class="section-head section-head--narrow">
+                    <div class="section-eyebrow" data-aos="fade-up">
+                        <span class="section-eyebrow-line" aria-hidden="true"></span>
+                        <span>{{ $collaboration['eyebrow'] ?? 'IP Confidentiality' }}</span>
                     </div>
                     <h2 class="text-h1 text-main1" data-aos="fade-up" data-aos-delay="50">
                         {{ $collaboration['title'] ?? '' }}

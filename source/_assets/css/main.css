@@ -154,6 +154,29 @@
       transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
 
+  /* ================= SECTION HEAD =================
+     section-head           eyebrow + 標題垂直堆疊（間距只改這裡）
+     section-head--narrow   標題區 max-width 1030px
+     section-eyebrow        線／可選序號／標籤列（一律 main2）
+     section-eyebrow-line   40px 橫線
+     首頁可在 line 前加 <span>01</span>；內頁只放 line + 文字
+  */
+  .section-head {
+    @apply flex flex-col gap-8 items-start;
+  }
+
+  .section-head--narrow {
+    @apply max-w-[1030px];
+  }
+
+  .section-eyebrow {
+    @apply flex items-center gap-2 text-b3 text-main2;
+  }
+
+  .section-eyebrow-line {
+    @apply w-10 h-px shrink-0 bg-main2;
+  }
+
   .nav-link {
     @apply relative py-1.5 lg:py-0 text-main1 font-medium transition-colors hover:text-main2 flex items-center gap-1;
     font-size: 16px;
@@ -417,7 +440,7 @@
       column-gap: 40px;
       padding-left: 5rem;
       padding-right: 5rem;
-      max-width: 1440px;
+      max-width: 1600px;
     }
   }
 
@@ -455,7 +478,7 @@
     @screen lg {
       padding-left: 5rem;
       padding-right: 5rem;
-      max-width: 1440px;
+      max-width: 1600px;
     }
   }
 

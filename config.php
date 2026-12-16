@@ -61,9 +61,9 @@ return [
     'navItems' => [
         ['label' => 'ABOUT', 'url' => '/about/'],
         ['label' => 'R&D', 'url' => '/rd/'],
-        ['label' => 'STRENGTHS', 'url' => '/#strengths'],
-        ['label' => 'SERVICES', 'url' => '/#services'],
-        ['label' => 'FACILITIES', 'url' => '/#facilities'],
+        ['label' => 'STRENGTHS', 'url' => '/strengths/'],
+        ['label' => 'SERVICES', 'url' => '/services/'],
+        ['label' => 'FACILITIES', 'url' => '/facilities/'],
     ],
     'navCta' => [
         'label' => 'Contact us',
@@ -82,9 +82,9 @@ return [
             'links' => [
                 ['label' => 'About', 'url' => '/about/'],
                 ['label' => 'R&D', 'url' => '/rd/'],
-                ['label' => 'Strengths', 'url' => '/#strengths'],
-                ['label' => 'Services', 'url' => '/#services'],
-                ['label' => 'Facilities', 'url' => '/#facilities'],
+                ['label' => 'Strengths', 'url' => '/strengths/'],
+                ['label' => 'Services', 'url' => '/services/'],
+                ['label' => 'Facilities', 'url' => '/facilities/'],
                 ['label' => 'Contact', 'url' => '/#contact'],
             ],
         ],
@@ -126,8 +126,6 @@ return [
     'aboutIntro' => [
         'image' => '/images/about_index.jpg',
         'imageAlt' => 'Outdoor camping tent fabric in forest',
-        'eyebrowNum' => '01',
-        'eyebrow' => 'ABOUT',
         'title' => 'Seven Decades of Precision Tent Manufacturing',
         'paragraphs' => [
             'Founded in Taiwan in 1952, Camptec brings 70+ years of tent engineering expertise to 30+ leading outdoor brands across North America, Europe, and Japan.',
@@ -178,13 +176,11 @@ return [
             'imageAlt' => 'Camptec team collaborating in the office',
         ],
         'heritage' => [
-            'eyebrowNum' => '01',
             'eyebrow' => 'Brand Heritage & Core Competency',
             'title' => 'Established in Taiwan in 1952, Camptec has spent more than 70 years perfecting the art and engineering of high-performance sewn outdoor shelters.',
             'body' => 'Our core competency lies in designing, developing, and manufacturing exceptional tents—managing the complete OEM and ODM lifecycle with precision execution that turns complex shelter concepts into reliable, market-ready products. Over the past seven decades, we have manufactured tents for more than 30 leading international brands across the USA, Canada, Europe, and Japan, many of whom have maintained long-term partnerships with us for decades.',
         ],
         'hq' => [
-            'eyebrowNum' => '03',
             'eyebrow' => 'Taiwan HQ',
             'title' => 'Taiwan Headquarters: R&D & Global Operations Nerve Center',
             'body' => 'Strategically located in Taoyuan City, Taiwan—just 20 minutes from Taoyuan International Airport (TPE) and 40 minutes from downtown Taipei—our headquarters serves as the nerve center for account management, order processing, R&D, material procurement, and sample development. Combining Taiwan’s leadership in technical innovation with 100% wholly-owned manufacturing facilities in Vietnam, Camptec bridges agile product development with resilient, tariff-advantaged production at scale.',
@@ -226,21 +222,85 @@ return [
                 'num' => '03',
                 'title' => 'Strengths',
                 'desc' => 'Founded in 1952, with a dedicated team from sketch to delivery.',
-                'url' => '/#strengths',
+                'url' => '/strengths/',
             ],
             [
                 'key' => 'services',
                 'num' => '04',
                 'title' => 'Services',
                 'desc' => 'You focus on marketing and sales. We handle R&D, sourcing and manufacturing.',
-                'url' => '/#services',
+                'url' => '/services/',
             ],
             [
                 'key' => 'facilities',
                 'num' => '05',
                 'title' => 'Facilities',
                 'desc' => 'Two wholly-owned facilities, approx. 400,000 tents a year.',
-                'url' => '/#facilities',
+                'url' => '/facilities/',
+            ],
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Facilities 內頁
+    |--------------------------------------------------------------------------
+    */
+    'facilitiesPage' => [
+        'banner' => [
+            'title' => 'Facilities',
+            'intro' => 'Two wholly-owned facilities, approx. 400,000 tents a year.',
+            'image' => '/images/facilities-banner.jpg',
+            'imageAlt' => 'Camptec Vietnam production facilities',
+        ],
+        'intro' => [
+            'eyebrow' => 'VIETNAM OPERATIONS',
+            'title' => 'Resilient Vietnam Operations & Craftsmanship',
+            'body' => 'To provide a resilient, 100% Vietnam-based manufacturing footprint with tariff advantages, Camptec operates two wholly-owned production facilities in Vietnam with a combined annual capacity of approximately 400,000 tents. Both facilities are designed to provide safe, bright, and well-organized working environments that foster workforce stability and low operator turnover. Retaining experienced, skilled sewers is essential for technical seam taping, complex cut-and-sew construction, and consistent batch quality. Backed by decades of lean manufacturing discipline and multi-stage QA/QC checkpoints co-developed with leading global outdoor brands, we ensure every shipment meets exacting international standards.',
+        ],
+        'plants' => [
+            'eyebrow' => 'Production Footprint',
+            'title' => 'Two Wholly-Owned Production Facilities',
+            'items' => [
+                [
+                    'num' => '01',
+                    'est' => 'EST. 1997',
+                    'title' => 'Vietnam Facility 1 — Ho Chi Minh City',
+                    'subtitle' => '100% Camptec-owned',
+                    'desc' => 'Strategically located 30 minutes from Tan Son Nhat International Airport (SGN) and 10 minutes from downtown HCMC, with prime proximity to Saigon Ports. Anchored by a veteran workforce of skilled technical sewers specializing in complex tent construction and seam sealing.',
+                ],
+                [
+                    'num' => '02',
+                    'est' => 'EST. 2017',
+                    'title' => 'Vietnam Facility 2 — Tien Giang Province',
+                    'subtitle' => '100% Camptec-owned',
+                    'desc' => 'Located 2 hours from Ho Chi Minh City, providing dedicated expansion capacity, modern production lines, and operational flexibility for large-scale brand programs.',
+                ],
+            ],
+        ],
+        'compliance' => [
+            'eyebrow' => 'Compliance',
+            'title' => 'Social Compliance, Sustainability & Supply Chain Security',
+            'body' => 'At Camptec, operational excellence goes hand in hand with ethical and sustainable manufacturing. We uphold strict standards across human rights, workplace safety, fair compensation, and environmental management—consistently passing rigorous brand audits across both Vietnam facilities.',
+            'items' => [
+                [
+                    'title' => 'Better Work',
+                    'caption' => 'ILO / IFC',
+                    'desc' => 'Demonstrating verified labor standards, safe working conditions, and constructive worker-management dialogue across our operations.',
+                    'logo' => '/images/cert1.png',
+                ],
+                [
+                    'title' => 'Higg FEM',
+                    'caption' => 'Facility Environmental Module',
+                    'desc' => 'Validating our quantitative environmental management, energy and water tracking, and chemical compliance programs.',
+                    'logo' => '/images/cert2.png',
+                ],
+                [
+                    'title' => 'C-TPAT Certified',
+                    'caption' => 'Supply chain security',
+                    'desc' => 'Ensuring end-to-end supply chain and cargo security protocols for reliable international exports.',
+                    'logo' => '/images/cert3.png',
+                ],
             ],
         ],
     ],
@@ -322,12 +382,131 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Services 內頁
+    |--------------------------------------------------------------------------
+    */
+    'servicesPage' => [
+        'banner' => [
+            'title' => 'Services',
+            'intro' => 'You focus on marketing and sales. We handle R&D, sourcing and manufacturing.',
+            'image' => '/images/service1.webp',
+            'imageAlt' => 'Camptec collaborative ODM product development',
+        ],
+        'intro' => [
+            'eyebrow' => 'OUR SERVICES',
+            'title' => 'Collaborative ODM Solutions: Clear Division of Labor',
+            'body' => 'Today, Camptec is leading the way in collaborative ODM solutions. Moving beyond traditional build-to-print OEM, we operate as an active development partner capable of co-developing products in part or in whole alongside your brand team. This creates a streamlined sample development cycle and a clear, efficient division of labor: your team stays focused on marketing, brand building, and sales, while Camptec handles the time-consuming, technically demanding product development and manufacturing work—saving your brand substantial R&D expenses and accelerating time to market.',
+        ],
+        'division' => [
+            'roles' => [
+                [
+                    'num' => '01',
+                    'title' => 'Your Brand Team',
+                    'desc' => 'Stay focused on marketing, brand building, and sales—the work that grows your market presence.',
+                ],
+                [
+                    'num' => '02',
+                    'title' => 'Camptec',
+                    'desc' => 'We handle the time-consuming, technically demanding product development and manufacturing work.',
+                ],
+            ],
+        ],
+        'scope' => [
+            'eyebrow' => 'SERVICE SCOPE',
+            'title' => 'Integrated Service Scope',
+            'items' => [
+                [
+                    'num' => '01',
+                    'title' => 'Collaborative ODM',
+                    'desc' => 'Co-engineering new shelter concepts from early sketches, 3D geometry, and structural optimization through production-ready prototypes.',
+                    'image' => '/images/service1.webp',
+                    'imageAlt' => 'Collaborative ODM tent concept development',
+                ],
+                [
+                    'num' => '02',
+                    'title' => 'OEM Manufacturing',
+                    'desc' => 'High-consistency mass production executed strictly to your tech packs, tolerances, and brand quality standards.',
+                    'image' => '/images/service2.webp',
+                    'imageAlt' => 'OEM tent manufacturing production line',
+                ],
+                [
+                    'num' => '03',
+                    'title' => 'Material Sourcing',
+                    'desc' => 'Agile procurement across Taiwan’s technical textile mills and vetted international suppliers to hit performance and target margin goals.',
+                    'image' => '/images/service3.webp',
+                    'imageAlt' => 'Technical textile material sourcing',
+                ],
+                [
+                    'num' => '04',
+                    'title' => 'QA & Export',
+                    'desc' => 'Multi-stage QA/QC inspections, custom brand packaging, and C-TPAT compliant export logistics from Vietnam to global destinations.',
+                    'image' => '/images/service4.webp',
+                    'imageAlt' => 'Quality assurance and export packaging',
+                ],
+            ],
+        ],
+        'value' => [
+            'eyebrow' => 'Competitive Value',
+            'title' => 'Delivering Competitive Value at Target Margins',
+            'body' => 'Camptec is synonymous with innovation, dependable quality, and competitive value—delivering top-tier products at target price points that protect your margins and keep your brand a step ahead in the outdoor market.',
+            'ctaLabel' => 'CONTACT US',
+            'ctaUrl' => '/#contact',
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Strengths 內頁（Figma 3_STRENGTHS）
+    |--------------------------------------------------------------------------
+    */
+    'strengthsPage' => [
+        'banner' => [
+            'title' => 'Strengths',
+            'intro' => 'Founded in 1952, with a dedicated team from sketch to delivery.',
+            'image' => '/images/strengths-banner.jpg',
+            'imageAlt' => 'Hands arranging paper sewing patterns on tent fabric',
+        ],
+        'intro' => [
+            'eyebrow' => 'WHY CAMPTEC',
+            'title' => 'Five Pillars That Lower Your Total Cost.',
+            'ctaLabel' => 'CONTACT US',
+            'ctaUrl' => '/#contact',
+        ],
+        'pillars' => [
+            [
+                'num' => '01',
+                'title' => 'Company History',
+                'desc' => 'A company’s longevity reflects decades of navigating market shifts and engineering countless outdoor products. Established in 1952, Camptec offers over 70 years of accumulated expertise across structural design, materials, market trends, product functionality, sampling, and mass production. We share these high-impact technical consultations with our partners free of charge—helping optimize your products from day one.',
+            ],
+            [
+                'num' => '02',
+                'title' => 'Company Scale',
+                'desc' => 'Large-scale manufacturing unlocks far-reaching advantages—from competitive raw material purchasing power and high line efficiency to operator proficiency and priority support from upstream textile mills. With an annual production capacity of approximately 400,000 tents, Camptec handles both steady seasonal programs and unexpected volume surges with confidence and ease.',
+            ],
+            [
+                'num' => '03',
+                'title' => 'Designated Business Team',
+                'desc' => 'OEM and ODM tent production is both labor- and brain-intensive, requiring daily oversight to execute every detail right. Camptec assigns a dedicated business and project team to every partner—big or small—to shepherd your products from initial sketch pad all the way to warehouse delivery. Acting as an attentive project concierge, we eliminate operational hassles so your team can focus on brand growth.',
+            ],
+            [
+                'num' => '04',
+                'title' => 'Lowest TCO',
+                'desc' => 'Evaluating a manufacturing partner requires looking beyond initial unit quotes to Total Cost of Ownership (TCO)—which encompasses purchasing cost, warranty and repair claims, brand reputation damage from quality defects, lost sales, and the high cost of switching vendors. By delivering consistent, reliable build quality at competitive target price points, Camptec minimizes your overall TCO.',
+            ],
+            [
+                'num' => '05',
+                'title' => 'Respect for People',
+                'desc' => 'Great products come from well-supported people working in safe, dignified environments. Across our facilities, you will find fair management, spacious sunlit workshops, and landscaped garden grounds. We take pride in providing an exemplary workplace that consistently passes rigorous audits by leading international brands—and we warmly invite partners to visit our facilities and inspect our operations firsthand.',
+            ],
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | 首頁 R&D（區塊文案 + 能力卡片 01–04，左欄 01/03、右欄 02/04）
     |--------------------------------------------------------------------------
     */
     'rdIntro' => [
-        'eyebrowNum' => '02',
-        'eyebrow' => 'R&D CENTER',
         'titleLines' => [
             'From Concept to',
             'Production-Ready Prototypes.',
@@ -388,11 +567,9 @@ return [
     |--------------------------------------------------------------------------
     */
     'strengthIntro' => [
-        'eyebrowNum' => '03',
-        'eyebrow' => 'WHY CAMPTEC',
         'title' => 'Five Pillars That Lower Your Total Cost.',
         'ctaLabel' => 'DISCOVER MORE',
-        'ctaUrl' => '/#contact',
+        'ctaUrl' => '/strengths/',
     ],
     'strengthItems' => [
         [
@@ -433,8 +610,6 @@ return [
     |--------------------------------------------------------------------------
     */
     'servicesIntro' => [
-        'eyebrowNum' => '04',
-        'eyebrow' => 'OUR SERVICES',
         'ctaLabel' => 'DISCOVER MORE',
         'ctaUrl' => '/services/',
     ],
@@ -471,8 +646,6 @@ return [
     |--------------------------------------------------------------------------
     */
     'facilityIntro' => [
-        'eyebrowNum' => '04',
-        'eyebrow' => 'FACILITIES',
         'title' => 'From Taiwan HQ to Vietnam Production',
         'capacity' => '400,000',
         'capacityUnit' => '/YR',
@@ -481,7 +654,7 @@ return [
         'mapAlt' => 'Camptec facilities map: Taoyuan HQ, Ho Chi Minh City, and Tien Giang',
         'complianceLabel' => 'Social Compliance, Sustainability & Supply Chain Security',
         'ctaLabel' => 'DISCOVER MORE',
-        'ctaUrl' => '/#contact',
+        'ctaUrl' => '/facilities/',
     ],
     'facilityLocations' => [
         [
@@ -528,8 +701,6 @@ return [
     */
     'contactSection' => [
         'image' => '/images/bg-contact.webp',
-        'eyebrowNum' => '06',
-        'eyebrow' => 'START A PROJECT',
         'titleLines' => [
             'Ready to Develop',
             'Your Next Tent',

@@ -33,10 +33,10 @@ description: Engineering and building high-performance tents for over 70 years.
         <div class="layout-grid gap-y-16 md:gap-y-20 lg:gap-y-[160px]">
             {{-- Head + body --}}
             <div class="col-span-12 flex flex-col gap-12 md:gap-16 lg:gap-20">
-                <div class="flex flex-col gap-8 md:gap-10 items-start max-w-[950px]">
-                    <div class="flex items-center gap-2" data-aos="fade-up">
-                        <span class="w-10 h-px bg-main2" aria-hidden="true"></span>
-                        <span class="text-b3 text-main2">{{ $heritage['eyebrow'] ?? 'Brand Heritage & Core Competency' }}</span>
+                <div class="section-head section-head--narrow">
+                    <div class="section-eyebrow" data-aos="fade-up">
+                        <span class="section-eyebrow-line" aria-hidden="true"></span>
+                        <span>{{ $heritage['eyebrow'] ?? 'Brand Heritage & Core Competency' }}</span>
                     </div>
                     <h2 class="text-h2 text-main1" data-aos="fade-up" data-aos-delay="50">
                         {{ $heritage['title'] ?? '' }}
@@ -99,10 +99,10 @@ description: Engineering and building high-performance tents for over 70 years.
                 </div>
 
                 <div class="lg:col-start-7 lg:col-span-6 flex flex-col gap-6 md:gap-8 items-start min-w-0">
-                    <div class="flex flex-col gap-8 md:gap-10 items-start w-full">
-                        <div class="flex items-center gap-2" data-aos="fade-up">
-                            <span class="w-10 h-px bg-main2" aria-hidden="true"></span>
-                            <span class="text-b3 text-main2">{{ $hq['eyebrow'] ?? 'Taiwan HQ' }}</span>
+                    <div class="section-head w-full">
+                        <div class="section-eyebrow" data-aos="fade-up">
+                            <span class="section-eyebrow-line" aria-hidden="true"></span>
+                            <span>{{ $hq['eyebrow'] ?? 'Taiwan HQ' }}</span>
                         </div>
                         <h2 class="text-h2 text-main1" data-aos="fade-up" data-aos-delay="50">
                             {{ $hq['title'] ?? '' }}

@@ -93,11 +93,11 @@
             </div>
 
             <div class="col-span-12 lg:col-start-7 lg:col-span-6 flex flex-col gap-6 md:gap-8 items-start min-w-0">
-                <div class="flex flex-col gap-6 md:gap-8 items-start w-full">
-                    <div class="flex items-center gap-2" data-aos="fade-up">
-                        <span class="text-b3 text-main2">01</span>
-                        <span class="w-10 h-px bg-main2" aria-hidden="true"></span>
-                        <span class="text-b3 text-main2">ABOUT</span>
+                <div class="section-head w-full">
+                    <div class="section-eyebrow" data-aos="fade-up">
+                        <span>01</span>
+                        <span class="section-eyebrow-line" aria-hidden="true"></span>
+                        <span>ABOUT</span>
                     </div>
                     <h2 class="text-h2 text-main1" data-aos="fade-up" data-aos-delay="50">
                         {{ $aboutIntro['title'] ?? '' }}
@@ -173,11 +173,11 @@
 
         <div class="layout-grid relative z-10 gap-y-16 lg:gap-y-[100px] overflow-x-clip">
             {{-- Opener：eyebrow + H2 全寬；intro 7–12 --}}
-            <div class="col-span-12 flex flex-col gap-8 items-start">
-                <div class="flex items-center gap-2" data-aos="fade-up">
-                    <span class="text-b3 text-main2">02</span>
-                    <span class="w-10 h-px bg-main2" aria-hidden="true"></span>
-                    <span class="text-b3 text-main2">R&D CENTER</span>
+            <div class="col-span-12 section-head">
+                <div class="section-eyebrow" data-aos="fade-up">
+                    <span>02</span>
+                    <span class="section-eyebrow-line" aria-hidden="true"></span>
+                    <span>R&D CENTER</span>
                 </div>
                 <h2 class="text-d2 text-white" data-aos="fade-up" data-aos-delay="50">
                     @foreach ($rdTitleLines as $i => $line)
@@ -263,11 +263,11 @@
         <div class="layout-grid items-start gap-y-12 lg:gap-y-0">
             {{-- 左 1–5 sticky；空第 6 欄 --}}
             <div class="col-span-12 lg:col-span-5 lg:sticky lg:top-28 flex flex-col gap-10 items-start" data-aos="fade-up">
-                <div class="flex flex-col gap-8 items-start w-full">
-                    <div class="flex items-center gap-2">
-                        <span class="text-b3 text-main2">03</span>
-                        <span class="w-10 h-px bg-main2" aria-hidden="true"></span>
-                        <span class="text-b3 text-main2">WHY CAMPTEC</span>
+                <div class="section-head w-full">
+                    <div class="section-eyebrow">
+                        <span>03</span>
+                        <span class="section-eyebrow-line" aria-hidden="true"></span>
+                        <span>WHY CAMPTEC</span>
                     </div>
                     <h2 class="text-h2 text-main1">
                         {{ $strengthIntro['title'] ?? '' }}
@@ -342,11 +342,11 @@
                 role="tabpanel"
                 aria-labelledby="services-tab-0"
             >
-                <div id="services-panel-copy" class="w-full flex flex-col gap-8 items-start">
-                    <div class="flex items-center gap-2">
-                        <span class="text-b3 text-main2">04</span>
-                        <span class="w-10 h-px bg-main2" aria-hidden="true"></span>
-                        <span class="text-b3 text-main2">OUR SERVICES</span>
+                <div id="services-panel-copy" class="section-head w-full">
+                    <div class="section-eyebrow">
+                        <span>04</span>
+                        <span class="section-eyebrow-line" aria-hidden="true"></span>
+                        <span>OUR SERVICES</span>
                     </div>
                     <div class="w-full flex flex-col gap-4 items-start">
                         <h2 id="services-title" class="text-h1 text-bg">
@@ -417,11 +417,11 @@
         <div class="layout-grid gap-y-12 lg:gap-y-16 items-center">
             {{-- 文字 1–6／地圖 7–12 --}}
             <div class="col-span-12 lg:col-span-6 flex flex-col gap-10 lg:gap-14 items-start" data-aos="fade-up">
-                <div class="w-full flex flex-col gap-8 items-start">
-                    <div class="flex items-center gap-2">
-                        <span class="text-b3 text-main2">04</span>
-                        <span class="w-10 h-px bg-main2" aria-hidden="true"></span>
-                        <span class="text-b3 text-main2">FACILITIES</span>
+                <div class="section-head w-full">
+                    <div class="section-eyebrow">
+                        <span>04</span>
+                        <span class="section-eyebrow-line" aria-hidden="true"></span>
+                        <span>FACILITIES</span>
                     </div>
                     <h2 class="text-h1 text-bg">{{ $facilityIntro['title'] ?? '' }}</h2>
                     <div class="flex flex-col gap-2 items-start pt-2">
@@ -517,11 +517,11 @@
         <div class="layout-grid relative py-20 lg:py-[120px] gap-y-12 lg:gap-y-14 items-end">
             {{-- 文案 1–5／第 6 欄空／表單 7–12 --}}
             <div class="col-span-12 lg:col-span-5 flex flex-col gap-10 items-start justify-end" data-aos="fade-up">
-                <div class="w-full flex flex-col gap-8 items-start">
-                    <div class="flex items-center gap-2">
-                        <span class="text-b3 text-main2">06</span>
-                        <span class="w-10 h-px bg-main2" aria-hidden="true"></span>
-                        <span class="text-b3 text-main2">START A PROJECT</span>
+                <div class="section-head w-full">
+                    <div class="section-eyebrow">
+                        <span>06</span>
+                        <span class="section-eyebrow-line" aria-hidden="true"></span>
+                        <span>START A PROJECT</span>
                     </div>
                     <h2 class="text-h2 text-bg">
                         @foreach ($contactTitleLines as $i => $line)
