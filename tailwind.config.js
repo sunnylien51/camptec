@@ -11,7 +11,7 @@ export default {
     // 字級 token 一律保留，供 md:/lg: 變體與尚未用到的 class（對齊 Figma style：d / h / b）
     safelist: [
         {
-            pattern: /^text-(d[1-2]|h[1-3]|b[1-3])$/,
+            pattern: /^text-(d[1-2]|h[1-4]|b[1-3])$/,
             variants: ['md', 'lg'],
         },
     ],
@@ -30,7 +30,7 @@ export default {
                 gray5: '#3F4748',        // Figma gray5
                 gray4: '#7B8788',        // Figma gray4
                 gray3: '#7B7C7D',
-                gray2: '#C7C7C7',
+                gray2: '#ced1d1',
                 gray1: '#E1E2E2',
                 bg: '#F2F1EE',           // Figma bg
             },

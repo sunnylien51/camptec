@@ -7,13 +7,14 @@
         $page->asArray($page->heroSlides ?? [])
     );
     $heroIntro = $page->asArray($page->heroIntro ?? []);
-    $heroTitleLines = $page->asArray($heroIntro['titleLines'] ?? []);
     $totalSlides = max(count($heroSlides), 1);
     $totalFormatted = str_pad((string) $totalSlides, 2, '0', STR_PAD_LEFT);
 @endphp
 
 <main class="w-full flex flex-col">
-    {{-- 01_Hero --}}
+    {{-- ----------------------------------------------------------------------
+         ★ SECTION · Hero - 首頁主視覺輪播
+         ---------------------------------------------------------------------- --}}
     <section id="hero" class="relative z-0 w-full h-[calc(100svh-76px)] lg:h-[calc(100svh-92px)] min-h-[520px] max-h-[820px] bg-main1-deep select-none cursor-grab active:cursor-grabbing">
         {{-- 媒體／文案裁切在內層；紙邊要往下疊進 about，不能被 section overflow 裁掉 --}}
         <div class="absolute inset-0 z-0 overflow-hidden">
@@ -27,8 +28,7 @@
                             <div
                                 class="hero-slide-img w-full h-full bg-cover bg-center will-change-transform"
                                 style="background-image: url('{{ $slide['image'] }}');"
-                                role="img"
-                                aria-label="{{ $slide['alt'] }}"
+                                aria-hidden="true"
                             ></div>
                         </div>
                     @endforeach
@@ -42,9 +42,7 @@
             <div class="pointer-events-none absolute inset-0 z-10">
                 <div class="layout-grid h-full content-end gap-y-5 lg:gap-y-7 pb-10 md:pb-14 lg:pb-20 pt-20">
                     <h1 class="col-span-12 text-h1 text-white" data-aos="fade-up" data-aos-offset="0" data-aos-anchor="#hero">
-                        @foreach ($heroTitleLines as $i => $line)
-                            @if ($i > 0)<br>@endif{{ $line }}
-                        @endforeach
+                        {!! nl2br(e($heroIntro['title'] ?? '')) !!}
                     </h1>
 
                     <p class="col-span-12 lg:col-span-5 text-b2 text-white/85" data-aos="fade-up" data-aos-delay="100" data-aos-offset="0" data-aos-anchor="#hero">
@@ -77,16 +75,16 @@
             fn ($item) => $page->asArray($item),
             $page->asArray($page->aboutStats ?? [])
         );
-        $aboutParagraphs = $page->asArray($aboutIntro['paragraphs'] ?? []);
+        $aboutParagraphs = $page->splitParagraphs($aboutIntro['body'] ?? '');
     @endphp
-    <section id="about" class="relative z-[2] w-full bg-bg pt-16 pb-20 md:pt-20 md:pb-28 lg:pt-[120px] lg:pb-[160px]">
+    <section id="about" class="relative z-[2] w-full bg-bg pt-16 pb-20 md:pt-20 md:pb-28 lg:pt-[120px] lg:pb-[200px]">
         <div class="layout-grid gap-y-12 md:gap-y-16 lg:gap-y-[100px] items-center">
             {{-- Intro：手機直向圖上文下；桌機圖 1–5、空 6、文 7–12 --}}
             <div class="col-span-12 lg:col-span-5 relative overflow-hidden" data-aos="fade-right">
                 <div class="w-full h-[280px] md:h-[420px] lg:h-[624px]">
                     <img
                         src="{{ $aboutIntro['image'] ?? '/images/about_index.jpg' }}"
-                        alt="{{ $aboutIntro['imageAlt'] ?? '' }}"
+                        alt=""
                         class="w-full h-full object-cover object-center"
                     >
                 </div>
@@ -118,7 +116,7 @@
                         @foreach ($aboutStats as $index => $row)
                             <img
                                 src="{{ $row['image'] }}"
-                                alt="{{ $row['alt'] }}"
+                                alt=""
                                 data-about-photo="{{ $index }}"
                                 class="about-stats-photo-img absolute inset-0 w-full h-full object-cover object-center {{ $index === 0 ? 'is-active' : '' }}"
                             >
@@ -146,20 +144,30 @@
         </div>
     </section>
 
-    {{-- 03_R&D --}}
+    {{-- ----------------------------------------------------------------------
+         ★ SECTION · R&D - 首頁研發能力
+         ---------------------------------------------------------------------- --}}
     @php
         $rdIntro = $page->asArray($page->rdIntro ?? []);
-        $rdTitleLines = $page->asArray($rdIntro['titleLines'] ?? []);
         $rdCapabilities = array_map(
             fn ($item) => $page->asArray($item),
             $page->asArray($page->rdCapabilities ?? [])
         );
-        $rdTentLayers = array_map(
-            fn ($item) => $page->asArray($item),
-            $page->asArray($page->rdTentLayers ?? [])
-        );
-        $rdLeftCards = array_values(array_filter($rdCapabilities, fn ($_, $i) => $i % 2 === 0, ARRAY_FILTER_USE_BOTH));
-        $rdRightCards = array_values(array_filter($rdCapabilities, fn ($_, $i) => $i % 2 === 1, ARRAY_FILTER_USE_BOTH));
+        $rdTentLayers = [
+            ['id' => 'rd-tent-fly', 'image' => '/images/structure1.webp', 'z' => 'z-30'],
+            ['id' => 'rd-tent-inner', 'image' => '/images/structure2.webp', 'z' => 'z-20'],
+            ['id' => 'rd-tent-footprint', 'image' => '/images/structure3.webp', 'z' => 'z-10'],
+        ];
+        $rdLeftCards = [];
+        $rdRightCards = [];
+        foreach ($rdCapabilities as $i => $card) {
+            $card['_ord'] = str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT);
+            if ($i % 2 === 0) {
+                $rdLeftCards[] = $card;
+            } else {
+                $rdRightCards[] = $card;
+            }
+        }
         $rdCapTotal = str_pad((string) max(count($rdCapabilities), 1), 2, '0', STR_PAD_LEFT);
     @endphp
     <section id="rd" class="relative z-[3] w-full bg-main1 text-white py-20 lg:py-[120px]">
@@ -180,9 +188,7 @@
                     <span>R&D CENTER</span>
                 </div>
                 <h2 class="text-d2 text-white" data-aos="fade-up" data-aos-delay="50">
-                    @foreach ($rdTitleLines as $i => $line)
-                        @if ($i > 0)<br>@endif{{ $line }}
-                    @endforeach
+                    {!! nl2br(e($rdIntro['title'] ?? '')) !!}
                 </h2>
             </div>
 
@@ -191,7 +197,7 @@
             </p>
 
             <div class="col-span-12 flex items-center justify-between pb-6 border-b border-white/20" data-aos="fade-up">
-                <span class="text-b3 text-main2">{{ $rdIntro['capabilitiesLabel'] ?? 'R&D CAPABILITIES' }}</span>
+                <span class="text-b3 text-main2">R&D CAPABILITIES</span>
                 <span class="text-b3 text-white/70">01 — {{ $rdCapTotal }}</span>
             </div>
 
@@ -208,9 +214,9 @@
                                 >
                                 <div class="absolute inset-0 bg-gradient-to-b from-main1/0 from-[18%] via-main1/90 via-50% to-main1"></div>
                             </div>
-                            <span class="relative z-10 text-h2 text-main3">{{ $card['num'] }}</span>
+                            <span class="relative z-10 text-h2 text-main3">{{ $card['_ord'] }}</span>
                             <h3 class="relative z-10 text-h3 text-white">{{ $card['title'] }}</h3>
-                            <p class="relative z-10 text-b2 text-white/90">{{ $card['desc'] }}</p>
+                            <p class="relative z-10 text-b2 text-white/90 line-clamp-4">{{ $card['desc'] }}</p>
                         </article>
                     @endforeach
                 </div>
@@ -221,8 +227,9 @@
                             <img
                                 id="{{ $layer['id'] ?? '' }}"
                                 src="{{ $layer['image'] ?? '' }}"
-                                alt="{{ $layer['alt'] ?? '' }}"
+                                alt=""
                                 class="absolute inset-0 {{ $layer['z'] ?? 'z-10' }} w-full h-full object-contain will-change-transform"
+                                aria-hidden="true"
                             >
                         @endforeach
                     </div>
@@ -239,9 +246,9 @@
                                 >
                                 <div class="absolute inset-0 bg-gradient-to-b from-main1/0 from-[18%] via-main1/90 via-50% to-main1"></div>
                             </div>
-                            <span class="relative z-10 text-h2 text-main3">{{ $card['num'] }}</span>
+                            <span class="relative z-10 text-h2 text-main3">{{ $card['_ord'] }}</span>
                             <h3 class="relative z-10 text-h3 text-white">{{ $card['title'] }}</h3>
-                            <p class="relative z-10 text-b2 text-white/90">{{ $card['desc'] }}</p>
+                            <p class="relative z-10 text-b2 text-white/90 line-clamp-4">{{ $card['desc'] }}</p>
                         </article>
                     @endforeach
                 </div>
@@ -249,14 +256,15 @@
         </div>
     </section>
 
-    {{-- 04_Strengths --}}
+    {{-- ----------------------------------------------------------------------
+         ★ SECTION · Strengths - 首頁五大優勢
+         ---------------------------------------------------------------------- --}}
     @php
-        $strengthIntro = $page->asArray($page->strengthIntro ?? []);
+        $strengthsPageIntro = $page->asArray(($page->asArray($page->strengthsPage ?? []))['intro'] ?? []);
         $strengthItems = array_map(
             fn ($item) => $page->asArray($item),
             $page->asArray($page->strengthItems ?? [])
         );
-        $strengthTotal = str_pad((string) count($strengthItems), 2, '0', STR_PAD_LEFT);
     @endphp
     <section id="strengths" class="relative z-[4] w-full bg-bg py-20 lg:py-[160px]">
         <div data-paper-edge></div>
@@ -270,22 +278,22 @@
                         <span>WHY CAMPTEC</span>
                     </div>
                     <h2 class="text-h2 text-main1">
-                        {{ $strengthIntro['title'] ?? '' }}
+                        {{ $strengthsPageIntro['title'] ?? '' }}
                     </h2>
                 </div>
 
 
-                <a href="{{ $strengthIntro['ctaUrl'] ?? '/#contact' }}" class="btn-outline">
-                    <span>{{ $strengthIntro['ctaLabel'] ?? 'DISCOVER MORE' }}</span>
+                <a href="/strengths/" class="btn-outline">
+                    <span>DISCOVER MORE</span>
                     <i data-lucide="arrow-right" class="w-5 h-5" aria-hidden="true"></i>
                 </a>
             </div>
 
             {{-- 右 7–12：序號第 7 欄、標題／說明從第 8 欄 --}}
             <div id="strengths-list" class="col-span-12 lg:col-start-7 lg:col-span-6 flex flex-col" data-aos="fade-up" data-aos-delay="100">
-                @foreach ($strengthItems as $item)
+                @foreach ($strengthItems as $index => $item)
                     <article class="strength-row flex flex-col lg:flex-row lg:gap-x-10 py-8 items-start">
-                        <span class="text-b3 text-main2 shrink-0 lg:w-10 pt-1">{{ $item['num'] }}</span>
+                        <span class="text-b3 text-main2 shrink-0 lg:w-10 pt-1">{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</span>
                         <div class="flex flex-col gap-3 mt-2 lg:mt-0 min-w-0">
                             <h3 class="text-h3 text-main1">{{ $item['title'] }}</h3>
                             <p class="text-b2 text-gray5">{{ $item['desc'] }}</p>
@@ -300,19 +308,18 @@
          ★ SECTION · Services - 首頁服務分頁
          ---------------------------------------------------------------------- --}}
     @php
-        $servicesIntro = $page->asArray($page->servicesIntro ?? []);
-        $serviceItems = array_map(
+        $serviceItems = array_slice(array_map(
             fn ($item) => $page->asArray($item),
             $page->asArray($page->serviceItems ?? [])
-        );
+        ), 0, 5);
         $servicesJson = array_map(function ($item) {
             return [
-                'title' => $item['tab'] ?? '',
+                'title' => $item['title'] ?? '',
                 'desc' => $item['desc'] ?? '',
             ];
         }, $serviceItems);
     @endphp
-    {{-- Services：一般區塊高度；點擊 tab 切換（不做頁面滾動釘住） --}}
+    {{-- Services：一般區塊高度；點擊 tab 切換（不做頁面滾動釘住）；首頁最多 5 筆 --}}
     <section
         id="services"
         class="relative w-full bg-main1-deep min-h-[100svh] flex flex-col overflow-hidden select-none cursor-grab active:cursor-grabbing"
@@ -350,25 +357,25 @@
                     </div>
                     <div class="w-full flex flex-col gap-4 items-start">
                         <h2 id="services-title" class="text-h1 text-bg">
-                            {{ $serviceItems[0]['tab'] ?? '' }}
+                            {{ $serviceItems[0]['title'] ?? '' }}
                         </h2>
                         <p id="services-desc" class="text-b2 text-bg/90 max-w-[600px]">
                             {{ $serviceItems[0]['desc'] ?? '' }}
                         </p>
                     </div>
                 </div>
-                <a href="{{ $servicesIntro['ctaUrl'] ?? '/services/' }}" class="btn-light pointer-events-auto cursor-pointer">
-                    <span>{{ $servicesIntro['ctaLabel'] ?? 'DISCOVER MORE' }}</span>
+                <a href="/services/" class="btn-light pointer-events-auto cursor-pointer">
+                    <span>DISCOVER MORE</span>
                     <i data-lucide="arrow-right" class="w-5 h-5" aria-hidden="true"></i>
                 </a>
             </div>
 
             <div class="col-span-12 min-w-0 flex flex-col gap-5">
-                {{-- 手機：橫滑；平板：四個擠同屏；桌機：12 欄均分 --}}
+                {{-- 手機：橫滑；md+：均分（最多 5 筆） --}}
                 <div id="services-tabs-viewport" class="services-tabs-viewport w-full min-w-0 overflow-x-auto overscroll-x-contain md:overflow-visible">
                     <div
                         id="services-tabs"
-                        class="flex flex-nowrap gap-x-8 w-max md:w-full md:grid md:grid-cols-4 md:gap-x-4 lg:grid-cols-12 lg:gap-x-10"
+                        class="flex flex-nowrap gap-x-8 w-max md:w-full md:gap-x-4 lg:gap-x-10"
                         role="tablist"
                         aria-label="Our services"
                     >
@@ -381,10 +388,10 @@
                                 aria-selected="{{ $isActive ? 'true' : 'false' }}"
                                 aria-controls="services-panel"
                                 data-services-tab="{{ $index }}"
-                                class="services-tab group shrink-0 w-[70vw] max-w-[260px] md:w-auto md:max-w-none md:min-w-0 md:shrink lg:col-span-3 flex gap-2.5 md:gap-2 lg:gap-3.5 items-center min-w-0 text-left cursor-pointer relative z-10 {{ $isActive ? 'is-active' : '' }}"
+                                class="services-tab group shrink-0 w-[70vw] max-w-[260px] md:w-auto md:max-w-none md:flex-1 md:min-w-0 md:shrink flex gap-2.5 md:gap-2 lg:gap-3.5 items-center min-w-0 text-left cursor-pointer relative z-10 {{ $isActive ? 'is-active' : '' }}"
                             >
-                                <span class="services-tab-num text-b3 shrink-0">{{ $item['num'] }}</span>
-                                <span class="services-tab-label text-b1 leading-[1.6]">{{ $item['tab'] }}</span>
+                                <span class="services-tab-num text-b3 shrink-0">{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                                <span class="services-tab-label text-b1 leading-[1.6]">{{ $item['title'] ?? '' }}</span>
                             </button>
                         @endforeach
                     </div>
@@ -411,12 +418,11 @@
             fn ($item) => $page->asArray($item),
             $page->asArray($page->facilityCerts ?? [])
         );
-        $facilityCapacityDesc = nl2br(e($facilityIntro['capacityDesc'] ?? ''));
     @endphp
     <section id="facilities" class="w-full bg-main1-deep py-20 lg:py-[140px]">
-        <div class="layout-grid gap-y-12 lg:gap-y-16 items-center">
+        <div class="layout-grid gap-y-12 lg:gap-y-16 items-start">
             {{-- 文字 1–6／地圖 7–12 --}}
-            <div class="col-span-12 lg:col-span-6 flex flex-col gap-10 lg:gap-14 items-start" data-aos="fade-up">
+            <div class="col-span-12 lg:col-span-5 flex flex-col gap-16 lg:gap-20 items-start" data-aos="fade-up">
                 <div class="section-head w-full">
                     <div class="section-eyebrow">
                         <span>04</span>
@@ -424,32 +430,34 @@
                         <span>FACILITIES</span>
                     </div>
                     <h2 class="text-h1 text-bg">{{ $facilityIntro['title'] ?? '' }}</h2>
-                    <div class="flex flex-col gap-2 items-start pt-2">
-                        <div class="flex gap-2 items-baseline">
-                            <span class="text-h2 text-bg tracking-[-0.01em]">{{ $facilityIntro['capacity'] ?? '' }}</span>
-                            <span class="text-b3 text-main2">{{ $facilityIntro['capacityUnit'] ?? '' }}</span>
-                        </div>
-                        <p class="text-b2 text-bg/70 max-w-[280px]">{!! $facilityCapacityDesc !!}</p>
-                    </div>
                 </div>
 
-                <div class="w-full flex flex-col items-stretch">
+                <div class="w-full flex flex-col">
                     @foreach ($facilityLocations as $index => $loc)
-                        <div class="w-full flex flex-col py-5 border-t border-bg/15 {{ $index === count($facilityLocations) - 1 ? 'border-b' : '' }}">
-                            <div class="flex flex-wrap gap-x-5 gap-y-1 items-baseline">
-                                <span class="text-h3 text-bg">{{ $loc['title'] }}</span>
-                                <span class="text-b3 text-main2 shrink-0">{{ $loc['est'] }}</span>
+                        @php
+                            $isLastLoc = $index === count($facilityLocations) - 1;
+                            $locYear = $loc['year'] ?? '';
+                        @endphp
+                        <div class="w-full flex gap-5 md:gap-6 items-stretch">
+                            <div class="shrink-0 flex flex-col items-start">
+                                <span class="text-h4 text-main2 tabular-nums leading-none">{{ $locYear }}</span>
+                                @if (!$isLastLoc)
+                                    <span class="mt-5 self-center w-px flex-1 min-h-16 bg-bg/20" aria-hidden="true"></span>
+                                @endif
                             </div>
-                            <p class="text-b2 text-bg/70">{{ $loc['desc'] }}</p>
+                            <div class="min-w-0 flex flex-col gap-1 {{ $isLastLoc ? '' : 'pb-14' }}">
+                                <span class="text-h4 text-bg leading-none">{{ $loc['title'] ?? '' }}</span>
+                                <p class="text-b2 text-bg/60">{{ $loc['desc'] ?? '' }}</p>
+                            </div>
                         </div>
                     @endforeach
                 </div>
             </div>
 
-            <div class="col-span-12 lg:col-span-6 min-w-0 flex justify-center lg:justify-end" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-span-12 lg:col-start-7 lg:col-span-6 min-w-0 flex justify-center lg:justify-end" data-aos="fade-up" data-aos-delay="100">
                 <img
                     src="{{ $facilityIntro['map'] ?? '/images/facilities-map.png' }}"
-                    alt="{{ $facilityIntro['mapAlt'] ?? '' }}"
+                    alt=""
                     class="w-full h-auto object-contain"
                     width="613"
                     height="748"
@@ -464,7 +472,7 @@
                 data-aos-delay="120"
             >
                 <p class="text-b3 text-bg/70 md:w-[220px] md:shrink-0">
-                    {{ $facilityIntro['complianceLabel'] ?? '' }}
+                    Social Compliance, Sustainability & Supply Chain Security
                 </p>
                 <div class="w-full flex flex-col md:flex-row flex-1 min-w-0">
                     @foreach ($facilityCerts as $cert)
@@ -472,174 +480,31 @@
                             <div class="h-[58px] w-full max-w-[168px] flex items-end justify-center">
                                 <img
                                     src="{{ $cert['logo'] }}"
-                                    alt="{{ $cert['name'] }}"
+                                    alt="{{ $cert['name'] ?? '' }}"
                                     class="max-h-[58px] w-auto max-w-full object-contain"
                                     loading="lazy"
                                 >
                             </div>
-                            <span class="text-b3 text-main2 text-center">{{ $cert['caption'] }}</span>
+                            <span class="text-b3 text-main2 text-center">{{ $cert['caption'] ?? '' }}</span>
                         </div>
                     @endforeach
                 </div>
             </div>
 
             <div class="col-span-12" data-aos="fade-up" data-aos-delay="150">
-                <a href="{{ $facilityIntro['ctaUrl'] ?? '/#contact' }}" class="btn-outline-light">
-                    <span>{{ $facilityIntro['ctaLabel'] ?? 'DISCOVER MORE' }}</span>
+                <a href="/facilities/" class="btn-outline-light">
+                    <span>DISCOVER MORE</span>
                     <i data-lucide="arrow-right" class="w-5 h-5" aria-hidden="true"></i>
                 </a>
             </div>
         </div>
     </section>
 
-    {{-- ----------------------------------------------------------------------
-         ★ SECTION · Contact - 專案諮詢表單
-         ---------------------------------------------------------------------- --}}
-    @php
-        $contactInfo = $page->asArray($page->contactInfo ?? []);
-        $contactSection = $page->asArray($page->contactSection ?? []);
-        $contactTitleLines = $page->asArray($contactSection['titleLines'] ?? []);
-        $contactPlaceholders = $page->asArray($contactSection['placeholders'] ?? []);
-        $contactEmail = $contactInfo['email'] ?? '';
-        $contactTel = $contactInfo['tel'] ?? '';
-        $contactTelHref = $contactInfo['telHref'] ?? preg_replace('/\D+/', '', $contactTel);
-    @endphp
-    <section id="contact" class="relative w-full overflow-hidden">
-        <img
-            src="{{ $contactSection['image'] ?? '/images/bg-contact.webp' }}"
-            alt=""
-            class="absolute inset-0 w-full h-full object-cover"
-            aria-hidden="true"
-            loading="lazy"
-        >
-        <div class="absolute inset-0 bg-gradient-to-r from-main1-deep/90 to-transparent" aria-hidden="true"></div>
-
-        <div class="layout-grid relative py-20 lg:py-[120px] gap-y-12 lg:gap-y-14 items-end">
-            {{-- 文案 1–5／第 6 欄空／表單 7–12 --}}
-            <div class="col-span-12 lg:col-span-5 flex flex-col gap-10 items-start justify-end" data-aos="fade-up">
-                <div class="section-head w-full">
-                    <div class="section-eyebrow">
-                        <span>06</span>
-                        <span class="section-eyebrow-line" aria-hidden="true"></span>
-                        <span>START A PROJECT</span>
-                    </div>
-                    <h2 class="text-h2 text-bg">
-                        @foreach ($contactTitleLines as $i => $line)
-                            @if ($i > 0)<br>@endif{{ $line }}
-                        @endforeach
-                    </h2>
-                </div>
-
-                <p class="text-b1 text-bg/80 max-w-[510px]">
-                    {{ $contactSection['body'] ?? '' }}
-                </p>
-
-                <div class="flex flex-wrap gap-x-10 gap-y-6 items-start pt-4">
-                    @if ($contactEmail !== '')
-                        <div class="flex flex-col gap-2 items-start min-w-0">
-                            <span class="text-b3 text-bg/55">EMAIL</span>
-                            <a href="mailto:{{ $contactEmail }}" class="text-b2 text-bg hover:text-main3 transition-colors break-all">
-                                {{ $contactEmail }}
-                            </a>
-                        </div>
-                    @endif
-                    @if ($contactTel !== '')
-                        <div class="flex flex-col gap-2 items-start min-w-0">
-                            <span class="text-b3 text-bg/55">TEL</span>
-                            <a href="tel:{{ $contactTelHref }}" class="text-b2 text-bg hover:text-main3 transition-colors">
-                                {{ $contactTel }}
-                            </a>
-                        </div>
-                    @endif
-                </div>
-            </div>
-
-            <div class="col-span-12 lg:col-start-7 lg:col-span-6 self-start" data-aos="fade-up" data-aos-delay="100">
-                <div class="w-full bg-bg/80 backdrop-blur-[22px] p-8 lg:p-12 flex flex-col gap-8 items-start">
-                    <h3 class="text-h3 text-main1">{{ $contactSection['formTitle'] ?? 'Send an inquiry' }}</h3>
-
-                    <form
-                        name="contact"
-                        method="POST"
-                        action="/#contact"
-                        data-netlify="true"
-                        netlify-honeypot="bot-field"
-                        class="w-full flex flex-col gap-9 items-start"
-                    >
-                        <input type="hidden" name="form-name" value="contact">
-                        <p class="hidden" aria-hidden="true">
-                            <label>
-                                Don’t fill this out:
-                                <input type="text" name="bot-field" tabindex="-1" autocomplete="off">
-                            </label>
-                        </p>
-
-                        <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-9">
-                            <label class="flex flex-col gap-2.5 items-start min-w-0">
-                                <span class="text-b3 text-main1">FIRST NAME *</span>
-                                <input
-                                    type="text"
-                                    name="first-name"
-                                    required
-                                    autocomplete="given-name"
-                                    placeholder="{{ $contactPlaceholders['firstName'] ?? '' }}"
-                                    class="w-full h-12 bg-transparent border-0 border-b border-main1/35 text-b2 text-main1 placeholder:text-main1/35 outline-none focus:border-main1 transition-colors"
-                                >
-                            </label>
-                            <label class="flex flex-col gap-2.5 items-start min-w-0">
-                                <span class="text-b3 text-main1">LAST NAME *</span>
-                                <input
-                                    type="text"
-                                    name="last-name"
-                                    required
-                                    autocomplete="family-name"
-                                    placeholder="{{ $contactPlaceholders['lastName'] ?? '' }}"
-                                    class="w-full h-12 bg-transparent border-0 border-b border-main1/35 text-b2 text-main1 placeholder:text-main1/35 outline-none focus:border-main1 transition-colors"
-                                >
-                            </label>
-                            <label class="flex flex-col gap-2.5 items-start min-w-0">
-                                <span class="text-b3 text-main1">PHONE NUMBER *</span>
-                                <input
-                                    type="tel"
-                                    name="phone"
-                                    required
-                                    autocomplete="tel"
-                                    placeholder="{{ $contactPlaceholders['phone'] ?? '' }}"
-                                    class="w-full h-12 bg-transparent border-0 border-b border-main1/35 text-b2 text-main1 placeholder:text-main1/35 outline-none focus:border-main1 transition-colors"
-                                >
-                            </label>
-                            <label class="flex flex-col gap-2.5 items-start min-w-0">
-                                <span class="text-b3 text-main1">EMAIL *</span>
-                                <input
-                                    type="email"
-                                    name="email"
-                                    required
-                                    autocomplete="email"
-                                    placeholder="{{ $contactPlaceholders['email'] ?? '' }}"
-                                    class="w-full h-12 bg-transparent border-0 border-b border-main1/35 text-b2 text-main1 placeholder:text-main1/35 outline-none focus:border-main1 transition-colors"
-                                >
-                            </label>
-                        </div>
-
-                        <label class="w-full flex flex-col gap-2.5 items-start">
-                            <span class="text-b3 text-main1">MESSAGE *</span>
-                            <textarea
-                                name="message"
-                                required
-                                rows="4"
-                                placeholder="{{ $contactPlaceholders['message'] ?? '' }}"
-                                class="w-full min-h-[112px] bg-transparent border-0 border-b border-main1/35 text-b2 text-main1 placeholder:text-main1/35 outline-none resize-y focus:border-main1 transition-colors py-3"
-                            ></textarea>
-                        </label>
-
-                        <button type="submit" class="btn-primary">
-                            <span>{{ $contactSection['submitLabel'] ?? 'START A PROJECT' }}</span>
-                            <i data-lucide="arrow-right" class="w-5 h-5" aria-hidden="true"></i>
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
+    @include('_components.contact-section', [
+        'eyebrowNum' => '06',
+        'eyebrow' => 'START A PROJECT',
+        'formAction' => '/contact/',
+        'sectionId' => 'contact',
+    ])
 </main>
 @endsection

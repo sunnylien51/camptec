@@ -49,10 +49,13 @@ const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
 const mobileNavMq = window.matchMedia('(max-width: 1199.98px)');
 const prefersReducedMotionNav = window.matchMedia('(prefers-reduced-motion: reduce)');
 // 左緣弧形展開（形狀變形）；不是位移路徑彎曲
-const MOBILE_MENU_OPEN_DURATION = 0.95;
-const MOBILE_MENU_CLOSE_DURATION = 0.75;
+// 滿版目標橢圓較大，體感會偏快 → 時間加長補回來
+const MOBILE_MENU_OPEN_DURATION = 1.35;
+const MOBILE_MENU_CLOSE_DURATION = 1.05;
 const MENU_CLIP_CLOSED = 'ellipse(0% 70% at 100% 50%)';
-const MENU_CLIP_OPEN = 'ellipse(118% 92% at 100% 50%)';
+// 動畫中繼：夠大的橢圓蓋過面板；結束改 inset(0) 才是真正直角滿版
+const MENU_CLIP_OPEN = 'ellipse(160% 160% at 100% 50%)';
+const MENU_CLIP_FULL = 'inset(0)';
 
 let mobileMenuOpen = false;
 let mobileMenuAnimating = false;
@@ -166,7 +169,7 @@ function openMobileMenu() {
         navMenu.style.opacity = '1';
         navMenu.style.pointerEvents = 'auto';
         if (navMenuSlide) {
-            navMenuSlide.style.clipPath = MENU_CLIP_OPEN;
+            navMenuSlide.style.clipPath = MENU_CLIP_FULL;
         }
         if (mobileMenuOverlay) {
             mobileMenuOverlay.style.opacity = '1';
@@ -181,6 +184,8 @@ function openMobileMenu() {
     mobileMenuTween = gsap
         .timeline({
             onComplete: () => {
+                // 清成 inset(0)，避免橢圓殘邊；不可 clearProps（會回到 CSS 關閉態）
+                gsap.set(navMenuSlide, { clipPath: MENU_CLIP_FULL });
                 mobileMenuAnimating = false;
                 mobileMenuTween = null;
             },
@@ -194,7 +199,7 @@ function openMobileMenu() {
             {
                 clipPath: MENU_CLIP_OPEN,
                 duration: MOBILE_MENU_OPEN_DURATION,
-                ease: 'power3.out',
+                ease: 'power2.out',
             },
             'start'
         );
@@ -267,12 +272,14 @@ function closeMobileMenu() {
             onComplete: finishClose,
         })
         .addLabel('start', 0)
+        // 若目前是 inset(0)，先回到同視覺的大橢圓再收合，避免 clip 形狀跳變
+        .set(navMenuSlide, { clipPath: MENU_CLIP_OPEN }, 'start')
         .to(
             navMenuSlide,
             {
                 clipPath: MENU_CLIP_CLOSED,
                 duration: MOBILE_MENU_CLOSE_DURATION,
-                ease: 'power2.in',
+                ease: 'power2.inOut',
             },
             'start'
         );

@@ -20,7 +20,8 @@ const mimeTypes = {
     '.gif': 'image/gif',
     '.webp': 'image/webp',
     '.avif': 'image/avif',
-    '.ico': 'image/x-icon',
+    // PNG 改副檔名的 favicon.ico：Chrome 解不開 image/x-icon，改送 image/png
+    '.ico': 'image/png',
     '.mp4': 'video/mp4',
     '.webm': 'video/webm',
     '.woff': 'font/woff',

@@ -63,7 +63,7 @@
                 </div>
             </div>
 
-            <button type="button" id="back-to-top" class="group inline-flex items-center gap-3 cursor-pointer text-main1" aria-label="Back to top">
+            <button type="button" id="back-to-top" class="group inline-flex items-center gap-3 cursor-pointer text-main1 self-end md:self-auto" aria-label="Back to top">
                 <span class="text-b3">BACK TO TOP</span>
                 <span class="btn-icon shrink-0" aria-hidden="true">
                     <i data-lucide="arrow-up" class="w-4 h-4" aria-hidden="true"></i>

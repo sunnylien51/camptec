@@ -26,8 +26,10 @@
 <meta property="og:description" content="{{ $pageDescription }}">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="icon" type="image/png" href="/images/favicon.png">
-<link rel="apple-touch-icon" href="/images/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png?v=2" sizes="32x32">
+<link rel="icon" type="image/png" href="/images/favicon.png?v=2" sizes="32x32">
+<link rel="shortcut icon" type="image/png" href="/favicon.png?v=2">
+<link rel="apple-touch-icon" href="/images/favicon.png?v=2">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

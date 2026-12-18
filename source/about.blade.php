@@ -8,7 +8,6 @@ description: Engineering and building high-performance tents for over 70 years.
 @php
     $aboutPage = $page->asArray($page->aboutPage ?? []);
     $banner = $page->asArray($aboutPage['banner'] ?? []);
-    $heritage = $page->asArray($aboutPage['heritage'] ?? []);
     $hq = $page->asArray($aboutPage['hq'] ?? []);
     $aboutStats = array_map(
         fn ($item) => $page->asArray($item),
@@ -17,29 +16,30 @@ description: Engineering and building high-performance tents for over 70 years.
 @endphp
 
     @include('_components.page-banner', [
-        'title' => $banner['title'] ?? 'About Camptec',
+        'title' => 'About Camptec',
         'intro' => $banner['intro'] ?? '',
-        'image' => $banner['image'] ?? '/images/banner-about.jpg',
-        'imageAlt' => $banner['imageAlt'] ?? 'Camptec team at work',
+        'image' => $banner['image'] ?? '/images/banner-about.webp',
         'crumbs' => [['name' => 'About']],
         'showScroll' => true,
-        'paperEdge' => 'bg',
     ])
 
     {{-- ----------------------------------------------------------------------
          ★ SECTION · About manifesto - 品牌沿革與核心能力
          ---------------------------------------------------------------------- --}}
-    <section id="content" class="relative z-[2] w-full bg-bg pt-16 md:pt-20 lg:pt-[120px] pb-20 md:pb-28 lg:pb-[180px]">
+    <section id="content" class="relative z-[2] w-full bg-bg pt-16 md:pt-20 lg:pt-[120px] pb-20 md:pb-28 lg:pb-[200px]">
         <div class="layout-grid gap-y-16 md:gap-y-20 lg:gap-y-[160px]">
-            {{-- Head + body --}}
+            {{-- ----------------------------------------------------------------------
+                 ★ HTML 範本 · Brand Heritage - 品牌沿革與核心能力 start
+                 （同 layout-grid 尚有數字列／HQ 欄位 → 範本自 col-span-12 起）
+                 ---------------------------------------------------------------------- --}}
             <div class="col-span-12 flex flex-col gap-12 md:gap-16 lg:gap-20">
                 <div class="section-head section-head--narrow">
                     <div class="section-eyebrow" data-aos="fade-up">
                         <span class="section-eyebrow-line" aria-hidden="true"></span>
-                        <span>{{ $heritage['eyebrow'] ?? 'Brand Heritage & Core Competency' }}</span>
+                        <span>Brand Heritage &amp; Core Competency</span>
                     </div>
                     <h2 class="text-h2 text-main1" data-aos="fade-up" data-aos-delay="50">
-                        {{ $heritage['title'] ?? '' }}
+                        Established in Taiwan in 1952, Camptec has spent more than 70 years perfecting the art and engineering of high-performance sewn outdoor shelters.
                     </h2>
                 </div>
 
@@ -47,19 +47,22 @@ description: Engineering and building high-performance tents for over 70 years.
                     <div class="hidden lg:block" aria-hidden="true"></div>
                     <div class="flex gap-6 md:gap-8 items-stretch">
                         <div class="w-0.5 shrink-0 bg-main3 self-stretch" aria-hidden="true"></div>
-                        <p class="text-b1 text-main1/85 min-w-0">{{ $heritage['body'] ?? '' }}</p>
+                        <p class="text-b1 text-main1/85 min-w-0">Our core competency lies in designing, developing, and manufacturing exceptional tents—managing the complete OEM and ODM lifecycle with precision execution that turns complex shelter concepts into reliable, market-ready products. Over the past seven decades, we have manufactured tents for more than 30 leading international brands across the USA, Canada, Europe, and Japan, many of whom have maintained long-term partnerships with us for decades.</p>
                     </div>
                 </div>
             </div>
+            {{-- ----------------------------------------------------------------------
+                 ★ HTML 範本 · Brand Heritage - 品牌沿革與核心能力 end
+                 ---------------------------------------------------------------------- --}}
 
-            {{-- Numbers（圖片左緣對齊 12 欄第 6 條線） --}}
+            {{-- Numbers（平板整區置中；桌機左緣對齊 12 欄第 6 條線） --}}
             <div id="about-stats" class="col-span-12 relative" data-aos="fade-up">
-                <div class="pointer-events-none absolute inset-0 z-20 hidden md:grid md:grid-cols-12 md:gap-x-8 lg:gap-x-10 md:items-start">
-                    <div class="md:col-start-7 md:col-span-3 about-stats-photo relative sticky top-[calc(50vh-91px)] w-[200px] lg:w-[240px] max-w-full aspect-[260/182] h-auto shrink-0 overflow-hidden shadow-[0_12px_40px_rgba(27,58,58,0.15)]">
+                <div class="pointer-events-none absolute inset-0 z-20 hidden md:flex md:justify-center md:items-start lg:grid lg:grid-cols-12 lg:gap-x-10 lg:items-start">
+                    <div class="lg:col-start-7 lg:col-span-3 about-stats-photo relative sticky top-[calc(50vh-91px)] w-[200px] lg:w-[240px] max-w-full aspect-[260/182] h-auto shrink-0 overflow-hidden shadow-[0_12px_40px_rgba(27,58,58,0.15)]">
                         @foreach ($aboutStats as $index => $row)
                             <img
                                 src="{{ $row['image'] }}"
-                                alt="{{ $row['alt'] }}"
+                                alt=""
                                 data-about-photo="{{ $index }}"
                                 class="about-stats-photo-img absolute inset-0 w-full h-full object-cover object-center {{ $index === 0 ? 'is-active' : '' }}"
                             >
@@ -86,13 +89,13 @@ description: Engineering and building high-performance tents for over 70 years.
             </div>
 
             {{-- ----------------------------------------------------------------------
-                 ★ SECTION · Taiwan HQ - 台灣總部
-                 ---------------------------------------------------------------------- --}}
+         ★ SECTION · Taiwan HQ - 台灣總部
+         ---------------------------------------------------------------------- --}}
             <div class="col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-x-10 lg:gap-y-0 items-start">
                 <div class="lg:col-span-5 relative overflow-hidden aspect-[510/425] lg:aspect-auto lg:h-[425px]" data-aos="fade-right">
                     <img
                         src="{{ $hq['image'] ?? '/images/about-hq.jpg' }}"
-                        alt="{{ $hq['imageAlt'] ?? 'Taiwan headquarters area' }}"
+                        alt=""
                         class="absolute inset-0 w-full h-full object-cover object-center"
                     >
                     <div class="absolute inset-0 bg-main1/20" aria-hidden="true"></div>
@@ -102,7 +105,7 @@ description: Engineering and building high-performance tents for over 70 years.
                     <div class="section-head w-full">
                         <div class="section-eyebrow" data-aos="fade-up">
                             <span class="section-eyebrow-line" aria-hidden="true"></span>
-                            <span>{{ $hq['eyebrow'] ?? 'Taiwan HQ' }}</span>
+                            <span>Taiwan HQ</span>
                         </div>
                         <h2 class="text-h2 text-main1" data-aos="fade-up" data-aos-delay="50">
                             {{ $hq['title'] ?? '' }}

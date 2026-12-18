@@ -12,7 +12,7 @@ alwaysApply: true
 | 前綴 | 意義 | 範圍 |
 | ---- | ---- | ---- |
 | `d` | Display 大展示標題 | `text-d1`…`d2` |
-| `h` | Heading 標題 | `text-h1`…`h3` |
+| `h` | Heading 標題 | `text-h1`…`h4` |
 | `b` | Body 內文／標籤 | `text-b1`…`b3` |
 
 - 數值依 Figma Local Text Styles 調整，不另寫字級 class。

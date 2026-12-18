@@ -570,16 +570,32 @@
   .text-h3 {
     font-family: var(--font-sans);
     font-weight: 400;
-    font-size: 22px;
-    line-height: 1.5;
+    font-size: 24px;
+    line-height: 1.2;
     letter-spacing: 0;
 
     @screen md {
-      font-size: 25px;
+      font-size: 26px;
     }
 
     @screen lg {
-      font-size: 28px;
+      font-size: 34px;
+    }
+  }
+
+  .text-h4 {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.3;
+    letter-spacing: 0;
+
+    @screen md {
+      font-size: 22px;
+    }
+
+    @screen lg {
+      font-size: 24px;
     }
   }
 

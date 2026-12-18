@@ -1,6 +1,5 @@
 @php
     $navItems = $page->asArray($page->navItems ?? []);
-    $navCta = $page->asArray($page->navCta ?? []);
 @endphp
 <header id="main-header" class="w-full relative z-[100] bg-bg">
     <nav class="layout-grid-bar h-[76px] lg:h-[92px] justify-between items-center transition-all duration-300 relative" id="main-nav">
@@ -58,12 +57,10 @@
                         @endforeach
                     </ul>
 
-                    @if (!empty($navCta['label']) && !empty($navCta['url']))
-                        <a href="{{ $navCta['url'] }}" class="btn-outline w-full lg:w-auto shrink-0">
-                            <span>{{ $navCta['label'] }}</span>
-                            <i data-lucide="arrow-right" class="w-5 h-5" aria-hidden="true"></i>
-                        </a>
-                    @endif
+                    <a href="/contact/" class="btn-outline w-full lg:w-auto shrink-0">
+                        <span>Contact us</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5" aria-hidden="true"></i>
+                    </a>
                 </div>
             </div>
         </div>
