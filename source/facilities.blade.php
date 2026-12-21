@@ -63,7 +63,8 @@ description: Two wholly-owned facilities, approx. 400,000 tents a year.
                     </h2>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 lg:gap-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 xl:gap-28 items-center">
+                    <div class="flex flex-col gap-6 md:gap-8 lg:gap-10">
                     <article
                         class="bg-[#E6E4DF] p-6 md:p-8 lg:p-10 flex flex-col gap-5 md:gap-6 items-start"
                         data-aos="fade-up"
@@ -94,6 +95,16 @@ description: Two wholly-owned facilities, approx. 400,000 tents a year.
                         </div>
                         <p class="text-b2 text-gray5">Located 2 hours from Ho Chi Minh City, providing dedicated expansion capacity, modern production lines, and operational flexibility for large-scale brand programs.</p>
                     </article>
+                    </div>
+
+                    <div class="min-w-0 flex justify-center lg:justify-end" data-aos="fade-up" data-aos-delay="100">
+                        <img
+                            src="/images/map-light.jpg"
+                            alt="Camptec facilities map: Taoyuan HQ, Ho Chi Minh City, and Tien Giang"
+                            class="w-full max-w-[560px] h-auto object-contain"
+                            loading="lazy"
+                        >
+                    </div>
                 </div>
             </div>
         </div>

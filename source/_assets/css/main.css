@@ -279,6 +279,16 @@
     border-bottom: 1px solid rgba(27, 58, 58, 0.18);
   }
 
+  /* ================= Hero 輪播（手機／桌機圖分開）================= */
+  .hero-slide-img {
+    background-image: var(--hero-img-mobile);
+  }
+  @media (min-width: 800px) {
+    .hero-slide-img {
+      background-image: var(--hero-img-desktop);
+    }
+  }
+
   /* ================= About Stats（數字列 + sticky 換圖）================= */
   /* 手機：列都保持可讀；平板／桌機有 sticky 換圖時才淡出非作用列 */
   .about-stats-row {

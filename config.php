@@ -89,13 +89,13 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | 首頁 Hero 輪播
+    | 首頁 Hero 輪播（每張：桌機圖 image／手機圖 imageMobile；未填手機圖則沿用桌機圖）
     |--------------------------------------------------------------------------
     */
     'heroSlides' => [
-        ['image' => '/images/main1.webp'],
-        ['image' => '/images/main2.webp'],
-        ['image' => '/images/main1.webp'],
+        ['image' => '/images/main1.webp', 'imageMobile' => '/images/main1.webp'],
+        ['image' => '/images/main2.webp', 'imageMobile' => '/images/main2.webp'],
+        ['image' => '/images/main1.webp', 'imageMobile' => '/images/main1.webp'],
     ],
     'heroIntro' => [
         'title' => "Engineering\nhigh-performance tents\nsince 1952.",

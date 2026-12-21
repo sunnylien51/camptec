@@ -21,13 +21,17 @@
             <div id="hero-slideshow" class="absolute inset-0 z-0 w-full h-full overflow-hidden">
                 <div data-hero-parallax class="absolute left-0 top-[-12%] w-full h-[130%] will-change-transform">
                     @foreach ($heroSlides as $index => $slide)
+                        @php
+                            $heroDesktop = $slide['image'] ?? '';
+                            $heroMobile = $slide['imageMobile'] ?? $heroDesktop;
+                        @endphp
                         <div
                             class="hero-slide absolute inset-0 w-full h-full overflow-hidden {{ $index === 0 ? 'opacity-100 pointer-events-auto z-[2]' : 'opacity-0 pointer-events-none z-[1]' }}"
                             data-slide-index="{{ $index }}"
                         >
                             <div
                                 class="hero-slide-img w-full h-full bg-cover bg-center will-change-transform"
-                                style="background-image: url('{{ $slide['image'] }}');"
+                                style="--hero-img-mobile: url('{{ $heroMobile }}'); --hero-img-desktop: url('{{ $heroDesktop }}');"
                                 aria-hidden="true"
                             ></div>
                         </div>
