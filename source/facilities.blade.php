@@ -31,7 +31,7 @@ description: Two wholly-owned facilities, approx. 400,000 tents a year.
         {{-- ----------------------------------------------------------------------
              ★ HTML 範本 · Facilities operations - 廠區據點簡介 start
              ---------------------------------------------------------------------- --}}
-        <div class="layout-grid gap-y-16 md:gap-y-20 lg:gap-y-[120px]">
+        <div class="layout-grid gap-y-20 md:gap-y-28 lg:gap-y-[200px]">
             <div class="col-span-12 flex flex-col gap-12 md:gap-16 lg:gap-16">
                 <div class="section-head section-head--narrow">
                     <div class="section-eyebrow" data-aos="fade-up">
@@ -52,59 +52,61 @@ description: Two wholly-owned facilities, approx. 400,000 tents a year.
                 </div>
             </div>
 
-            <div class="col-span-12 flex flex-col gap-12 md:gap-16 lg:gap-20">
-                <div class="section-head section-head--narrow">
-                    <div class="section-eyebrow" data-aos="fade-up">
-                        <span class="section-eyebrow-line" aria-hidden="true"></span>
-                        <span>Production Footprint</span>
+            <div class="col-span-12 grid grid-cols-1 lg:grid-cols-2 gap-14 md:gap-20 lg:gap-20 xl:gap-28 items-start">
+                <div class="flex flex-col gap-12 md:gap-16 lg:gap-[100px]">
+                    <div class="section-head">
+                        <div class="section-eyebrow" data-aos="fade-up">
+                            <span class="section-eyebrow-line" aria-hidden="true"></span>
+                            <span>Production Footprint</span>
+                        </div>
+                        <h2 class="text-h1 text-main1" data-aos="fade-up" data-aos-delay="50">
+                            Two Wholly-Owned Production Facilities
+                        </h2>
                     </div>
-                    <h2 class="text-h1 text-main1" data-aos="fade-up" data-aos-delay="50">
-                        Two Wholly-Owned Production Facilities
-                    </h2>
+
+                    <div class="flex flex-col gap-6 md:gap-8 lg:gap-10">
+                        <article
+                            class="bg-[#E6E4DF] p-6 md:p-8 lg:p-10 flex flex-col gap-5 md:gap-6 items-start"
+                            data-aos="fade-up"
+                        >
+                            <div class="flex items-center gap-2">
+                                <span class="text-b3 text-main2">01</span>
+                                <span class="w-8 h-px bg-main2" aria-hidden="true"></span>
+                                <span class="text-b3 text-main2">EST. 1997</span>
+                            </div>
+                            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                                <h3 class="text-h3 text-main1">Ho Chi Minh City</h3>
+                                <span class="text-b2 text-gray5">Vietnam Facility 1</span>
+                            </div>
+                            <p class="text-b2 text-gray5">Strategically located 30 minutes from Tan Son Nhat International Airport (SGN) and 10 minutes from downtown HCMC, with prime proximity to Saigon Ports. Anchored by a veteran workforce of skilled technical sewers specializing in complex tent construction and seam sealing.</p>
+                        </article>
+
+                        <article
+                            class="bg-[#E6E4DF] p-6 md:p-8 lg:p-10 flex flex-col gap-5 md:gap-6 items-start"
+                            data-aos="fade-up"
+                            data-aos-delay="50"
+                        >
+                            <div class="flex items-center gap-2">
+                                <span class="text-b3 text-main2">02</span>
+                                <span class="w-8 h-px bg-main2" aria-hidden="true"></span>
+                                <span class="text-b3 text-main2">EST. 2017</span>
+                            </div>
+                            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                                <h3 class="text-h3 text-main1">Tien Giang Province</h3>
+                                <span class="text-b2 text-gray5">Vietnam Facility 2</span>
+                            </div>
+                            <p class="text-b2 text-gray5">Located 2 hours from Ho Chi Minh City, providing dedicated expansion capacity, modern production lines, and operational flexibility for large-scale brand programs.</p>
+                        </article>
+                    </div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 xl:gap-28 items-center">
-                    <div class="flex flex-col gap-6 md:gap-8 lg:gap-10">
-                    <article
-                        class="bg-[#E6E4DF] p-6 md:p-8 lg:p-10 flex flex-col gap-5 md:gap-6 items-start"
-                        data-aos="fade-up"
+                <div class="min-w-0 flex justify-center lg:justify-end" data-aos="fade-up" data-aos-delay="100">
+                    <img
+                        src="/images/map-light.jpg"
+                        alt="Camptec facilities map: Taoyuan HQ, Ho Chi Minh City, and Tien Giang"
+                        class="w-full max-w-[560px] h-auto object-contain"
+                        loading="lazy"
                     >
-                        <div class="flex items-center gap-2">
-                            <span class="text-b3 text-main2">01</span>
-                            <span class="w-8 h-px bg-main2" aria-hidden="true"></span>
-                            <span class="text-b3 text-main2">EST. 1997</span>
-                        </div>
-                        <div class="flex flex-col gap-2 items-start">
-                            <h3 class="text-h3 text-main1">Vietnam Facility 1 — Ho Chi Minh City</h3>
-                        </div>
-                        <p class="text-b2 text-gray5">Strategically located 30 minutes from Tan Son Nhat International Airport (SGN) and 10 minutes from downtown HCMC, with prime proximity to Saigon Ports. Anchored by a veteran workforce of skilled technical sewers specializing in complex tent construction and seam sealing.</p>
-                    </article>
-
-                    <article
-                        class="bg-[#E6E4DF] p-6 md:p-8 lg:p-10 flex flex-col gap-5 md:gap-6 items-start"
-                        data-aos="fade-up"
-                        data-aos-delay="50"
-                    >
-                        <div class="flex items-center gap-2">
-                            <span class="text-b3 text-main2">02</span>
-                            <span class="w-8 h-px bg-main2" aria-hidden="true"></span>
-                            <span class="text-b3 text-main2">EST. 2017</span>
-                        </div>
-                        <div class="flex flex-col gap-2 items-start">
-                            <h3 class="text-h3 text-main1">Vietnam Facility 2 — Tien Giang Province</h3>
-                        </div>
-                        <p class="text-b2 text-gray5">Located 2 hours from Ho Chi Minh City, providing dedicated expansion capacity, modern production lines, and operational flexibility for large-scale brand programs.</p>
-                    </article>
-                    </div>
-
-                    <div class="min-w-0 flex justify-center lg:justify-end" data-aos="fade-up" data-aos-delay="100">
-                        <img
-                            src="/images/map-light.jpg"
-                            alt="Camptec facilities map: Taoyuan HQ, Ho Chi Minh City, and Tien Giang"
-                            class="w-full max-w-[560px] h-auto object-contain"
-                            loading="lazy"
-                        >
-                    </div>
                 </div>
             </div>
         </div>

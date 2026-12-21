@@ -9,8 +9,6 @@
     $canonicalUrl = $siteUrl . ($pagePath === '/' ? '/' : $pagePath . '/');
     $features = $page->asArray($page->features ?? []);
     $useLenis = ($features['lenis'] ?? true) !== false;
-    $useSwiper = ($features['swiper'] ?? true) !== false;
-    $useFancybox = ($features['fancybox'] ?? true) !== false;
 @endphp
 <title>{{ $pageTitle }}</title>
 <meta name="description" content="{{ $pageDescription }}">
@@ -37,12 +35,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <link href="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.css" rel="stylesheet" />
-@if ($useSwiper)
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css" />
-@endif
-@if ($useFancybox)
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css" />
-@endif
 @if ($useLenis)
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css" />
 @endif
@@ -54,12 +46,6 @@
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.474.0/dist/umd/lucide.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-@if ($useSwiper)
-<script defer src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
-@endif
-@if ($useFancybox)
-<script defer src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js"></script>
-@endif
 @if ($useLenis)
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
 @endif

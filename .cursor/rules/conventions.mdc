@@ -29,9 +29,8 @@ alwaysApply: true
 新站改站名、聯絡方式、選單、頁尾時，只改 `config.php`，不要改 nav／footer Blade：
 
 - `contactInfo`：電話／信箱／地址
-- `socialLinks`：社群（`url` 空或 `#` 就不輸出）
 - `navItems`／`navCta`：主選單與 CTA
 - `footerColumns`：頁尾連結欄
-- `features`：`lenis`／`swiper`／`fancybox` 開關（關了就不載 CDN）
+- `features`：`lenis` 開關（關了就不載 CDN）；Swiper／Fancybox 本站未用，已從 head 移除，要用再加回
 
 巢狀設定進 Blade 前用 `$page->asArray(...)`。

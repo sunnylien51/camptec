@@ -5,7 +5,7 @@
      ---------------------------------------------------------------------- --}}
 @php
     $type = $type ?? 'image';
-    $title = $title ?? ($zhTitle ?? '');
+    $title = $title ?? '';
     $intro = $intro ?? '';
     $image = $image ?? '';
     $imageAlt = $imageAlt ?? $title;
@@ -13,8 +13,6 @@
     $showScroll = $showScroll ?? ($type !== 'text');
     $paperEdge = $paperEdge ?? ($type === 'text' ? false : 'bg');
     $paperEdgeFill = $paperEdge === true ? 'bg' : $paperEdge;
-    $showContactInfo = $showContactInfo ?? false;
-    $contactInfo = $page->asArray($page->contactInfo ?? []);
 @endphp
 
 @if ($type === 'text')
@@ -22,7 +20,7 @@
     <img
         src="/images/banner-dot-field.svg"
         alt=""
-        class="pointer-events-none absolute right-6 md:right-10 top-8 md:top-9 w-[160px] md:w-[200px] lg:w-[246px] h-auto opacity-70"
+        class="pointer-events-none absolute right-6 md:right-12 lg:right-20 top-8 md:top-9 w-[160px] md:w-[200px] lg:w-[246px] h-auto opacity-70"
         aria-hidden="true"
     >
 
@@ -42,7 +40,7 @@
     </div>
 
     @php
-        $showTextAside = $intro !== '' || $showContactInfo || $showScroll;
+        $showTextAside = $intro !== '' || $showScroll;
     @endphp
 
     <div class="page-banner-content layout-grid relative z-10 w-full items-end gap-y-8" data-banner-content>
@@ -56,35 +54,6 @@
 
                 @if ($intro !== '')
                     <p class="text-b1 text-gray5 max-w-[380px]">{{ $intro }}</p>
-                @endif
-
-                @if ($showContactInfo)
-                    <div class="w-full flex flex-col gap-[18px] items-start pt-1">
-                        <div class="flex flex-wrap gap-x-12 gap-y-4 items-start">
-                            @if (!empty($contactInfo['tel']))
-                                <div class="flex flex-col gap-1 items-start">
-                                    <span class="text-b3 text-main3">TEL</span>
-                                    <a href="tel:{{ $contactInfo['telHref'] ?? preg_replace('/\D+/', '', $contactInfo['tel']) }}" class="text-b2 text-main1 hover:text-main3 transition-colors">
-                                        {{ $contactInfo['tel'] }}
-                                    </a>
-                                </div>
-                            @endif
-                            @if (!empty($contactInfo['email']))
-                                <div class="flex flex-col gap-1 items-start min-w-0">
-                                    <span class="text-b3 text-main3">EMAIL</span>
-                                    <a href="mailto:{{ $contactInfo['email'] }}" class="text-b2 text-main1 hover:text-main3 transition-colors break-all">
-                                        {{ $contactInfo['email'] }}
-                                    </a>
-                                </div>
-                            @endif
-                        </div>
-                        @if (!empty($contactInfo['address']))
-                            <div class="flex flex-col gap-1 items-start">
-                                <span class="text-b3 text-main3">ADDRESS</span>
-                                <p class="text-b2 text-main1">{{ $contactInfo['address'] }}</p>
-                            </div>
-                        @endif
-                    </div>
                 @endif
 
                 @if ($showScroll)

@@ -66,8 +66,8 @@
             </div>
         </div>
 
-        {{-- 紙邊掛在 hero 底、z 高於色遮；往下多疊防接縫線 --}}
-        <div data-paper-edge data-fill="bg" data-anchor="bottom" data-source="#hero"></div>
+        {{-- 紙邊掛在 hero 底、z 高於色遮；data-edge-grow：未捲動時高度 0，hero 才會真正滿版 --}}
+        <div data-paper-edge data-edge-grow data-fill="bg" data-anchor="bottom" data-source="#hero"></div>
     </section>
 
     {{-- ----------------------------------------------------------------------

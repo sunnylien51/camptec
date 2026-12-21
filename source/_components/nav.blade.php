@@ -25,35 +25,12 @@
                         @foreach ($navItems as $item)
                             @php
                                 $item = $page->asArray($item);
-                                $children = $page->asArray($item['children'] ?? []);
                                 $url = $item['url'] ?? '#';
                                 $label = $item['label'] ?? '';
                             @endphp
-                            @if (count($children) > 0)
-                                <li class="relative group py-1 lg:py-0 mobile-dropdown">
-                                    <a href="{{ $url }}" class="nav-link justify-between lg:justify-start mobile-dropdown-toggle {{ $page->isActive($url) }}">
-                                        <span>{{ $label }}</span>
-                                        <i data-lucide="chevron-down" class="w-4 h-4 text-gray3 group-hover:text-main2 transition-transform duration-200 group-hover:rotate-180 icon-arrow"></i>
-                                    </a>
-                                    <div class="dropdown-menu-wrapper">
-                                        <div class="dropdown-menu-inner">
-                                            <div class="w-full lg:w-48 bg-gray1/60 lg:bg-white rounded-[10px] lg:shadow-lg flex flex-col overflow-hidden">
-                                                @foreach ($children as $child)
-                                                    @php $child = $page->asArray($child); @endphp
-                                                    <a href="{{ $child['url'] ?? '#' }}" class="dropdown-item">
-                                                        <span>{{ $child['label'] ?? '' }}</span>
-                                                        <i data-lucide="chevron-right" class="w-4 h-4 dropdown-item-arrow"></i>
-                                                    </a>
-                                                @endforeach
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                            @else
-                                <li class="py-1 lg:py-0">
-                                    <a href="{{ $url }}" class="nav-link whitespace-nowrap {{ $page->isActive($url) }}">{{ $label }}</a>
-                                </li>
-                            @endif
+                            <li class="py-1 lg:py-0">
+                                <a href="{{ $url }}" class="nav-link whitespace-nowrap {{ $page->isActive($url) }}">{{ $label }}</a>
+                            </li>
                         @endforeach
                     </ul>
 

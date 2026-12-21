@@ -10,7 +10,6 @@ return [
     'siteName' => 'CampTec',
     'companyName' => 'Tai Chung Canvas Co., Ltd.',
     'siteDescription' => 'Engineering high-performance tents since 1952. Tai Chung Canvas Co., Ltd. (CampTec) — The Tent Creating Company.',
-    'description' => 'Engineering high-performance tents since 1952. Tai Chung Canvas Co., Ltd. (CampTec) — The Tent Creating Company.',
     'language' => 'en',
     'collections' => [],
 
@@ -18,12 +17,10 @@ return [
     |--------------------------------------------------------------------------
     | 功能開關（決定 head 是否載入對應 CDN）
     |--------------------------------------------------------------------------
-    | 新站沒用到的套件改 false，減少多餘請求。lucide／aos 幾乎每站都用，預設開。
+    | 本站未用 Swiper／Fancybox，已從 head 與開關移除；日後要用再加回。
     */
     'features' => [
         'lenis' => true,
-        'swiper' => true,
-        'fancybox' => true,
     ],
 
     /*
@@ -41,22 +38,9 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | 社群連結（頁尾）
-    |--------------------------------------------------------------------------
-    | icon：facebook / instagram / youtube（footer 內建 SVG）
-    | url 留空或 '#' 時該顆不輸出
-    */
-    'socialLinks' => [
-        ['label' => 'Facebook', 'url' => '', 'icon' => 'facebook'],
-        ['label' => 'Instagram', 'url' => '', 'icon' => 'instagram'],
-        ['label' => 'YouTube', 'url' => '', 'icon' => 'youtube'],
-    ],
-
-    /*
-    |--------------------------------------------------------------------------
     | 主選單
     |--------------------------------------------------------------------------
-    | children 有值時渲染下拉；cta 是選單右側按鈕
+    | 單層選單；CTA（Contact us）寫死於 nav Blade
     */
     'navItems' => [
         ['label' => 'ABOUT', 'url' => '/about/'],
@@ -132,7 +116,6 @@ return [
             'image' => '/images/about_stat_3.jpg',
         ],
         [
-            'id' => 'capacity',
             'num' => '400K',
             'label' => 'TENTS / YEAR',
             'desc' => 'Combined annual production capacity across two wholly-owned Vietnam facilities',

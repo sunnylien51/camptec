@@ -9,10 +9,6 @@ document.addEventListener('DOMContentLoaded', function () {
     if (typeof lucide !== 'undefined') {
         lucide.createIcons();
     }
-
-    if (typeof Fancybox !== 'undefined') {
-        Fancybox.bind('[data-fancybox]', {});
-    }
 });
 
 // Lenis 1.x：舊的 smooth／smoothTouch／direction 等參數已移除；用 CSS + stop/start
@@ -310,7 +306,7 @@ if (mobileMenuBtn && navMenu) {
     if (mobileMenuOverlay) {
         mobileMenuOverlay.addEventListener('click', closeMobileMenu);
     }
-    navMenu.querySelectorAll('a:not(.mobile-dropdown-toggle)').forEach((link) => {
+    navMenu.querySelectorAll('a').forEach((link) => {
         link.addEventListener('click', () => {
             if (mobileNavMq.matches) {
                 closeMobileMenu();
@@ -343,31 +339,7 @@ window.addEventListener('resize', () => {
 
     if (window.innerWidth >= 1200) {
         closeMobileMenu();
-        document.querySelectorAll('.mobile-dropdown.active').forEach((item) => {
-            item.classList.remove('active');
-            const arrow = item.querySelector('.icon-arrow');
-            if (arrow) {
-                arrow.classList.remove('rotate-180');
-            }
-        });
     }
-});
-
-document.querySelectorAll('.mobile-dropdown-toggle').forEach((toggle) => {
-    toggle.addEventListener('click', function (e) {
-        if (window.innerWidth < 1200) {
-            e.preventDefault();
-            const parent = this.closest('.mobile-dropdown');
-            const arrow = this.querySelector('.icon-arrow');
-
-            if (parent) {
-                parent.classList.toggle('active');
-            }
-            if (arrow) {
-                arrow.classList.toggle('rotate-180');
-            }
-        }
-    });
 });
 
 // ================= Home Hero Slideshow (GSAP Horizontal Stretch) =================
@@ -1036,8 +1008,6 @@ document.addEventListener('DOMContentLoaded', function () {
     updateActiveRow();
 });
 
-// Strengths 改為左 sticky + 右 index rows（無需手風琴腳本）
-
 // ================= Hero／Banner 視差 + Paper edge（標記 data-paper-edge，JS 掛上 SVG）=================
 document.addEventListener('DOMContentLoaded', function () {
     const banner = document.getElementById('page-banner');
@@ -1134,6 +1104,8 @@ document.addEventListener('DOMContentLoaded', function () {
         return {
             wrap,
             host,
+            // data-edge-grow：靜止時高度 0（不吃掉 hero 底部），捲動後才長出弧邊
+            grow: wrap.hasAttribute('data-edge-grow'),
             path: wrap.querySelector('[data-paper-edge-path]'),
             svg: wrap.querySelector('[data-paper-edge-svg]'),
             source: sourceSel ? document.querySelector(sourceSel) : null,
@@ -1159,22 +1131,29 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // t=0：頂邊=ySide 的直角扁條；t=1：頂點抬到 peakY()，兩側仍在 ySide
-    function paperEdgeD(t) {
-        const yPeak = lerp(Y_SIDE, peakY(), t);
+    // ySide：兩側錨點。一般 = Y_SIDE（靜止 10px 扁條）；grow 邊靜止時 = Y_BOT（高度 0）
+    function paperEdgeD(t, ySide) {
+        const yPeak = lerp(ySide, peakY(), t);
         const { left, right } = controlXs();
         return (
-            `M0 ${Y_SIDE}` +
-            `C0 ${Y_SIDE} ${left} ${yPeak} ${MID_X} ${yPeak}` +
-            `C${right} ${yPeak} 1440 ${Y_SIDE} 1440 ${Y_SIDE}` +
+            `M0 ${ySide}` +
+            `C0 ${ySide} ${left} ${yPeak} ${MID_X} ${yPeak}` +
+            `C${right} ${yPeak} 1440 ${ySide} 1440 ${ySide}` +
             `V${Y_BOT}H0Z`
         );
     }
 
     function applyEdge(edge, t) {
-        const yPeak = lerp(Y_SIDE, peakY(), t);
-        const boxH = Y_BOT - yPeak; // 桌機 10→90；手機 10→42
+        const ySide = edge.grow ? lerp(Y_BOT, Y_SIDE, t) : Y_SIDE;
+        const yPeak = lerp(ySide, peakY(), t);
+        const boxH = Y_BOT - yPeak; // 一般：桌機 10→90；grow：0→90
+        if (edge.grow && boxH < 0.5) {
+            edge.wrap.style.display = 'none';
+            return;
+        }
+        edge.wrap.style.display = '';
         if (edge.path) {
-            edge.path.setAttribute('d', paperEdgeD(t));
+            edge.path.setAttribute('d', paperEdgeD(t, ySide));
         }
         if (edge.svg) {
             edge.svg.setAttribute('viewBox', `0 ${yPeak} 1440 ${boxH}`);
@@ -1266,76 +1245,4 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     window.addEventListener('resize', requestUpdate, { passive: true });
     updateBannerEffects();
-});
-
-// ================= Section Arc（區塊進場：長條 → 弧形拉開，語感對齊手機選單）=================
-document.addEventListener('DOMContentLoaded', function () {
-    const sections = Array.from(document.querySelectorAll('[data-section-arc]'));
-    if (!sections.length) {
-        return;
-    }
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    // 水平版「由一點拉開」：閉合時幾乎看不見，開啟後蓋滿區塊（對齊 MENU_CLIP_* 思路）
-    const ARC_CLIP_CLOSED = 'ellipse(16% 0% at 50% 0%)';
-    const ARC_CLIP_OPEN = 'ellipse(145% 105% at 50% 0%)';
-    const ARC_DURATION = 1.05;
-
-    function openArc(section) {
-        if (section.dataset.arcOpened === 'true') {
-            return;
-        }
-        section.dataset.arcOpened = 'true';
-
-        if (prefersReducedMotion.matches || typeof gsap === 'undefined') {
-            section.classList.add('is-arc-open');
-            section.style.clipPath = 'none';
-            return;
-        }
-
-        gsap.fromTo(
-            section,
-            { clipPath: ARC_CLIP_CLOSED },
-            {
-                clipPath: ARC_CLIP_OPEN,
-                duration: ARC_DURATION,
-                ease: 'power3.out',
-                onComplete: () => {
-                    section.classList.add('is-arc-open');
-                    // 開完改由 lip 負責永久弧邊，清掉 clip 以免裁切陰影／溢出內容
-                    gsap.set(section, { clearProps: 'clipPath' });
-                    section.style.clipPath = 'none';
-                },
-            }
-        );
-    }
-
-    if (prefersReducedMotion.matches) {
-        sections.forEach(openArc);
-        return;
-    }
-
-    if (typeof gsap !== 'undefined') {
-        sections.forEach((section) => {
-            gsap.set(section, { clipPath: ARC_CLIP_CLOSED });
-        });
-    }
-
-    const io = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) {
-                    return;
-                }
-                openArc(entry.target);
-                io.unobserve(entry.target);
-            });
-        },
-        {
-            threshold: 0.08,
-            rootMargin: '0px 0px -12% 0px',
-        }
-    );
-
-    sections.forEach((section) => io.observe(section));
 });

@@ -196,79 +196,18 @@
       transition: width 0.25s ease-in-out;
     }
 
-    .group:hover .nav-link::after,
     .nav-link:hover::after,
     .nav-link.active::after {
       width: 100%;
     }
   }
 
-  .group:hover .nav-link,
-  .nav-link:hover,
-  .mobile-dropdown.active > .nav-link {
+  .nav-link:hover {
     color: theme('colors.main2');
   }
 
   .nav-link.active {
     @apply text-main2 font-semibold;
-  }
-
-  .dropdown-menu-wrapper {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    width: 100%;
-  }
-
-  .dropdown-menu-inner {
-    overflow: hidden;
-  }
-
-  .mobile-dropdown.active > .dropdown-menu-wrapper {
-    grid-template-rows: 1fr;
-  }
-
-  @screen lg {
-    .dropdown-menu-wrapper {
-      position: absolute;
-      display: block;
-      grid-template-rows: none;
-      top: 100%;
-      left: 50%;
-      transform: translateX(-50%) translateY(4px);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      width: auto;
-      z-index: 50;
-      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
-    }
-
-    .group:hover > .dropdown-menu-wrapper {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateX(-50%) translateY(0);
-    }
-  }
-
-  .dropdown-item {
-    @apply relative flex justify-between items-center pl-4 pr-3 py-2.5 text-gray4 hover:text-main1 hover:bg-bg transition-colors border-b border-gray1 last:border-b-0 font-medium;
-    font-size: 16px;
-    line-height: 1.9;
-    letter-spacing: 0.06em;
-  }
-
-  .dropdown-item-arrow {
-    color: theme('colors.main2');
-    opacity: 0;
-    transform: translateX(-8px);
-    transition: all 0.2s ease-in-out;
-  }
-
-  .dropdown-item:hover .dropdown-item-arrow {
-    opacity: 1;
-    transform: translateX(2px);
   }
 
   /* ================= STRENGTHS（左 sticky 標題 + 右 index rows）================= */
@@ -359,53 +298,6 @@
     display: block;
   }
 
-  /* ================= Section Arc（區塊弧形往上疊，語感對齊手機選單 ellipse）=================
-     結構：負 margin 往上疊 + 頂部橢圓 lip；進場用 clip-path ellipse 由中心拉開（JS） */
-  .section-arc {
-    --section-arc-depth: 56px;
-    position: relative;
-    z-index: var(--section-arc-z, 1);
-    margin-top: calc(var(--section-arc-depth) * -1);
-    padding-top: calc(var(--section-arc-depth) + 4rem);
-    clip-path: ellipse(16% 0% at 50% 0%);
-    will-change: clip-path;
-    box-shadow: 0 -18px 40px rgba(27, 58, 58, 0.08);
-  }
-  @screen md {
-    .section-arc {
-      --section-arc-depth: 72px;
-      padding-top: calc(var(--section-arc-depth) + 5rem);
-    }
-  }
-  @screen lg {
-    .section-arc {
-      --section-arc-depth: 88px;
-      padding-top: calc(var(--section-arc-depth) + 6.5rem);
-    }
-  }
-  .section-arc.is-arc-open {
-    clip-path: ellipse(145% 105% at 50% 0%);
-  }
-  .section-arc__lip {
-    position: absolute;
-    left: -12%;
-    width: 124%;
-    top: calc(var(--section-arc-depth) * -0.55);
-    height: calc(var(--section-arc-depth) * 1.35);
-    background-color: inherit;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .section-arc > *:not(.section-arc__lip) {
-    position: relative;
-    z-index: 1;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .section-arc {
-      clip-path: none;
-    }
-  }
   .services-tab-num,
   .services-tab-label {
     color: rgba(242, 241, 238, 0.5);
