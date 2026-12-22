@@ -294,7 +294,6 @@
     z-index: 20;
   }
   .paper-edge svg {
-    will-change: height;
     display: block;
   }
 

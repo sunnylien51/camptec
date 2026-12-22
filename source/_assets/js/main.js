@@ -1082,7 +1082,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     // 對齊專案 md（800px）：手機頂峰較矮，桌機維持原高度
     const mqMobile = window.matchMedia('(max-width: 799.98px)');
-    const MEDIA_LAG = 0.55;
+    // 手機視差減弱：JS 追原生捲動會晚一拍，位移愈大愈抖
+    const MEDIA_LAG_DESKTOP = 0.55;
+    const MEDIA_LAG_MOBILE = 0.2;
+    function mediaLag() {
+        return mqMobile.matches ? MEDIA_LAG_MOBILE : MEDIA_LAG_DESKTOP;
+    }
     const CONTENT_FACTOR = 0.18;
     // 座標：Y 愈大愈下面。兩側錨點固定 y=80；頂峰桌機→0、手機→48（較不凸）
     const Y_BOT = 90;
@@ -1109,6 +1114,7 @@ document.addEventListener('DOMContentLoaded', function () {
             path: wrap.querySelector('[data-paper-edge-path]'),
             svg: wrap.querySelector('[data-paper-edge-svg]'),
             source: sourceSel ? document.querySelector(sourceSel) : null,
+            lastKey: '',
         };
     });
 
@@ -1143,22 +1149,30 @@ document.addEventListener('DOMContentLoaded', function () {
         );
     }
 
+    // 外框高度與 viewBox 固定（只在載入／斷點變化時設一次），捲動時只改 path d：
+    // 不再每一幀改 height／viewBox → 不觸發重新排版，只剩重繪（手機較順）
+    function layoutEdges() {
+        const boxH = Y_BOT - peakY();
+        edges.forEach((edge) => {
+            edge.wrap.style.height = `${boxH}px`;
+            if (edge.svg) {
+                edge.svg.setAttribute('viewBox', `0 ${peakY()} 1440 ${boxH}`);
+            }
+            edge.lastKey = '';
+        });
+    }
+
     function applyEdge(edge, t) {
-        const ySide = edge.grow ? lerp(Y_BOT, Y_SIDE, t) : Y_SIDE;
-        const yPeak = lerp(ySide, peakY(), t);
-        const boxH = Y_BOT - yPeak; // 一般：桌機 10→90；grow：0→90
-        if (edge.grow && boxH < 0.5) {
-            edge.wrap.style.display = 'none';
+        // 進度沒明顯變化就不寫 DOM
+        const key = `${t.toFixed(3)}|${mqMobile.matches ? 'm' : 'd'}`;
+        if (edge.lastKey === key) {
             return;
         }
-        edge.wrap.style.display = '';
+        edge.lastKey = key;
+        const ySide = edge.grow ? lerp(Y_BOT, Y_SIDE, t) : Y_SIDE;
         if (edge.path) {
             edge.path.setAttribute('d', paperEdgeD(t, ySide));
         }
-        if (edge.svg) {
-            edge.svg.setAttribute('viewBox', `0 ${yPeak} 1440 ${boxH}`);
-        }
-        edge.wrap.style.height = `${boxH.toFixed(1)}px`;
     }
 
     function edgeProgress(edge) {
@@ -1210,7 +1224,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (rect.bottom > 0 && rect.top < window.innerHeight) {
                 if (media) {
-                    media.style.transform = `translate3d(0, ${scrolled * MEDIA_LAG}px, 0)`;
+                    media.style.transform = `translate3d(0, ${scrolled * mediaLag()}px, 0)`;
                 }
                 contentBlocks.forEach((el) => {
                     el.style.transform = `translate3d(0, ${scrolled * CONTENT_FACTOR}px, 0)`;
@@ -1223,7 +1237,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const rect = hero.getBoundingClientRect();
             const scrolled = Math.max(-rect.top, 0);
             if (rect.bottom > 0 && rect.top < window.innerHeight) {
-                heroParallax.style.transform = `translate3d(0, ${scrolled * MEDIA_LAG}px, 0)`;
+                heroParallax.style.transform = `translate3d(0, ${scrolled * mediaLag()}px, 0)`;
             }
         }
 
@@ -1243,6 +1257,10 @@ document.addEventListener('DOMContentLoaded', function () {
     } else {
         window.addEventListener('scroll', requestUpdate, { passive: true });
     }
-    window.addEventListener('resize', requestUpdate, { passive: true });
+    window.addEventListener('resize', () => {
+        layoutEdges();
+        requestUpdate();
+    }, { passive: true });
+    layoutEdges();
     updateBannerEffects();
 });
