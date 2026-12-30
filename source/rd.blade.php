@@ -108,7 +108,7 @@ description: An extension of your in-house R&D team, from concept to production-
                     <img
                         src="{{ $sourcing['image'] ?? '/images/rd-sourcing.jpg' }}"
                         alt=""
-                        class="w-full aspect-[1280/460] object-cover object-center"
+                        class="w-full aspect-[1280/460] object-cover object-center opacity-75"
                     >
                 </div>
             </div>
