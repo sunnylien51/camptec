@@ -79,7 +79,7 @@ return [
     'heroSlides' => [
         ['image' => '/images/main1.webp', 'imageMobile' => '/images/main1.webp'],
         ['image' => '/images/main2.webp', 'imageMobile' => '/images/main2.webp'],
-        ['image' => '/images/main1.webp', 'imageMobile' => '/images/main1.webp'],
+        ['image' => '/images/main3.webp', 'imageMobile' => '/images/main3.webp'],
     ],
     'heroIntro' => [
         'title' => "Engineering\nhigh-performance tents\nsince 1952.",
@@ -112,11 +112,11 @@ return [
         [
             'num' => '30+',
             'label' => 'BRANDS',
-            'desc' => 'Trusted long-term manufacturing partner across North America, Europe, and Japan',
+            'desc' => 'Trusted long-term partner for concept-to-production development across North America, Europe, and Japan',
             'image' => '/images/about_stat_3.jpg',
         ],
         [
-            'num' => '400K',
+            'num' => '300K',
             'label' => 'TENTS / YEAR',
             'desc' => 'Combined annual production capacity across two wholly-owned Vietnam facilities',
             'image' => '/images/about_stat_4.jpg',

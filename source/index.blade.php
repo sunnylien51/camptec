@@ -39,8 +39,8 @@
                 </div>
             </div>
 
-            {{-- Gradient Overlay（壓在圖片上、文字下方的深色漸層遮罩） --}}
-            <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-[5] bg-gradient-to-b from-[#0E1F1F]/0 to-[#0E1F1F]/75"></div>
+            {{-- Gradient Overlay（壓在圖片上、文字下方；左→右對齊內頁 banner） --}}
+            <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-[5] bg-gradient-to-r from-main1-deep/90 via-main1-deep/40 to-main1-deep/15"></div>
 
             {{-- Content（pointer-events-none 讓整個 Hero 區域皆可直接滑鼠拖曳換圖） --}}
             <div class="pointer-events-none absolute inset-0 z-10">

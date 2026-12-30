@@ -210,6 +210,23 @@
     @apply text-main2 font-semibold;
   }
 
+  /* ================= LOGO HOVER =================
+     預設單色 logo.svg；滑過／鍵盤聚焦換成 logo-colorful.svg
+  */
+  .logo-swap {
+    @apply relative inline-flex;
+  }
+
+  .logo-swap-color {
+    @apply absolute inset-0 h-full w-full object-contain opacity-0 pointer-events-none;
+    transition: opacity 0.3s ease;
+  }
+
+  .group:hover .logo-swap-color,
+  .group:focus-visible .logo-swap-color {
+    opacity: 1;
+  }
+
   /* ================= STRENGTHS（左 sticky 標題 + 右 index rows）================= */
   .strength-row {
     border-top: 1px solid rgba(27, 58, 58, 0.18);

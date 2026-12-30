@@ -91,8 +91,8 @@ description: Engineering and building high-performance tents for over 70 years.
             {{-- ----------------------------------------------------------------------
          ★ SECTION · Taiwan HQ - 台灣總部
          ---------------------------------------------------------------------- --}}
-            <div class="col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-x-10 lg:gap-y-0 items-start">
-                <div class="lg:col-span-5 relative overflow-hidden aspect-[510/425] lg:aspect-auto lg:h-[425px]" data-aos="fade-right">
+            <div class="col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-x-10 lg:gap-y-0 items-center">
+                <div class="lg:col-span-5 relative overflow-hidden aspect-square" data-aos="fade-right">
                     <img
                         src="{{ $hq['image'] ?? '/images/about-hq.jpg' }}"
                         alt=""

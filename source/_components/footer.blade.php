@@ -6,12 +6,18 @@
     $navigateLinks = $page->asArray($navigateColumn['links'] ?? []);
     $companyName = $page->companyName ?? $page->siteName;
 @endphp
+{{-- ----------------------------------------------------------------------
+     ★ SECTION · Footer - 頁尾
+     ---------------------------------------------------------------------- --}}
 <footer class="w-full relative mt-auto bg-bg">
     <div class="layout-grid pt-16 lg:pt-[100px] pb-10 lg:pb-12 gap-y-10 lg:gap-y-12">
         {{-- Logo 1–…／Contact 7–9／Navigate 10–12 --}}
         <div class="col-span-12 lg:col-span-5 flex flex-col items-start">
-            <a href="/" aria-label="{{ $page->siteName }} Home">
-                <img src="/images/logo.svg" alt="{{ $page->siteName }}" class="h-[76px] lg:h-[102px] w-auto">
+            <a href="/" class="group" aria-label="{{ $page->siteName }} Home">
+                <span class="logo-swap">
+                    <img src="/images/logo.svg" alt="{{ $page->siteName }}" class="h-[76px] lg:h-[102px] w-auto">
+                    <img src="/images/logo-colorful.svg" alt="" aria-hidden="true" class="logo-swap-color">
+                </span>
             </a>
         </div>
 

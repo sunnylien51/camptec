@@ -106,12 +106,13 @@ description: You focus on marketing and sales. We handle R&D, sourcing and manuf
                                 <span class="shrink-0 text-b1 text-main3">{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</span>
                                 <span class="flex-1 h-px bg-gray2/70" aria-hidden="true"></span>
                             </div>
-                            <div class="w-full overflow-hidden">
+                            <div class="relative w-full overflow-hidden">
                                 <img
                                     src="{{ $item['image'] ?? '' }}"
                                     alt="{{ $item['title'] ?? '' }}"
                                     class="w-full aspect-[5/3] object-cover object-center transition-transform duration-700 group-hover:scale-105"
                                 >
+                                <div class="absolute inset-0 bg-main1/15" aria-hidden="true"></div>
                             </div>
                         </div>
                         <div class="w-full flex flex-col gap-2 items-start">

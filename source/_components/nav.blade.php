@@ -1,11 +1,17 @@
 @php
     $navItems = $page->asArray($page->navItems ?? []);
 @endphp
+{{-- ----------------------------------------------------------------------
+     ★ SECTION · Nav - 主選單
+     ---------------------------------------------------------------------- --}}
 <header id="main-header" class="w-full relative z-[100] bg-bg">
     <nav class="layout-grid-bar h-[76px] lg:h-[92px] justify-between items-center transition-all duration-300 relative" id="main-nav">
         {{-- Mobile Logo (left) / Desktop Logo (centered) --}}
-        <a href="/" class="flex items-center z-50 lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2" aria-label="{{ $page->siteName }} Home">
-            <img id="main-logo" src="/images/logo.svg" alt="{{ $page->siteName }}" class="h-[44px] lg:h-[60px] w-auto transition-all duration-300">
+        <a href="/" class="group flex items-center z-50 lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2" aria-label="{{ $page->siteName }} Home">
+            <span class="logo-swap">
+                <img id="main-logo" src="/images/logo.svg" alt="{{ $page->siteName }}" class="h-[44px] lg:h-[60px] w-auto transition-all duration-300">
+                <img src="/images/logo-colorful.svg" alt="" aria-hidden="true" class="logo-swap-color">
+            </span>
         </a>
 
         <button id="mobile-menu-btn" class="lg:hidden text-main1 p-2 focus:outline-none z-50 flex items-center justify-center cursor-pointer" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
