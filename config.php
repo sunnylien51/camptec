@@ -83,7 +83,7 @@ return [
     ],
     'heroIntro' => [
         'title' => "Engineering\nhigh-performance tents\nsince 1952.",
-        'body' => 'Your trusted OEM and collaborative ODM partner—bridging Taiwan R&D innovation with 100% Vietnam-owned large-scale manufacturing.',
+        'body' => 'Your trusted OEM and collaborative ODM partner—bridging Taiwan R&D innovation with 100% Camptec-owned large-scale manufacturing.',
     ],
 
     /*
@@ -170,7 +170,7 @@ return [
     */
     'facilitiesPage' => [
         'banner' => [
-            'intro' => 'Two wholly-owned facilities, approx. 400,000 tents a year.',
+            'intro' => 'Two wholly-owned facilities, approx. 300,000 tents a year.',
             'image' => '/images/banner-facilities.webp',
         ],
         // 廠區據點簡介：寫在 facilities.blade.php（HTML 編輯器範本）

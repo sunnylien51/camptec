@@ -1,6 +1,6 @@
 ---
 title: Facilities
-description: Two wholly-owned facilities, approx. 400,000 tents a year.
+description: Two wholly-owned facilities, approx. 300,000 tents a year.
 ---
 @extends('_layouts.main')
 
@@ -47,7 +47,7 @@ description: Two wholly-owned facilities, approx. 400,000 tents a year.
                     <div class="hidden lg:block" aria-hidden="true"></div>
                     <div class="flex gap-6 md:gap-8 items-stretch">
                         <div class="w-0.5 shrink-0 bg-main3 self-stretch" aria-hidden="true"></div>
-                        <p class="text-b1 text-gray5 min-w-0">To provide a resilient, 100% Vietnam-based manufacturing footprint with tariff advantages, Camptec operates two wholly-owned production facilities in Vietnam with a combined annual capacity of approximately 400,000 tents. Both facilities are designed to provide safe, bright, and well-organized working environments that foster workforce stability and low operator turnover. Retaining experienced, skilled sewers is essential for technical seam taping, complex cut-and-sew construction, and consistent batch quality. Backed by decades of lean manufacturing discipline and multi-stage QA/QC checkpoints co-developed with leading global outdoor brands, we ensure every shipment meets exacting international standards.</p>
+                        <p class="text-b1 text-gray5 min-w-0">To provide a resilient, 100% Vietnam-based manufacturing footprint with tariff advantages, Camptec operates two wholly-owned production facilities in Vietnam with a combined annual capacity of approximately 300,000 tents. Both facilities are designed to provide safe, bright, and well-organized working environments that foster workforce stability and low operator turnover. Retaining experienced, skilled sewers is essential for technical seam taping, complex cut-and-sew construction, and consistent batch quality. Backed by decades of lean manufacturing discipline and multi-stage QA/QC checkpoints co-developed with leading global outdoor brands, we ensure every shipment meets exacting international standards.</p>
                     </div>
                 </div>
             </div>
