@@ -67,7 +67,7 @@
     </div>
 </section>
 @else
-<section id="page-banner" class="page-banner relative z-0 w-full h-[420px] md:h-[500px] lg:h-[600px] bg-main1-deep flex flex-col justify-between pt-8 md:pt-10 pb-10 md:pb-16">
+<section id="page-banner" class="page-banner relative z-0 w-full h-[380px] md:h-[500px] lg:h-[600px] bg-main1-deep flex flex-col justify-between pt-8 md:pt-10 pb-10 md:pb-16">
     {{-- 媒體／文案裁切在內層；紙邊要往下疊，不能被 section overflow 裁掉 --}}
     <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
         @if ($image !== '')

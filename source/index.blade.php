@@ -15,7 +15,7 @@
     {{-- ----------------------------------------------------------------------
          ★ SECTION · Hero - 首頁主視覺輪播
          ---------------------------------------------------------------------- --}}
-    <section id="hero" class="relative z-0 w-full h-[calc(100svh-76px)] lg:h-[calc(100svh-92px)] min-h-[520px] max-h-[820px] bg-main1-deep select-none cursor-grab active:cursor-grabbing">
+    <section id="hero" class="relative z-0 w-full h-[calc(100svh-76px)] lg:h-[calc(100svh-92px)] min-h-[520px] max-h-[820px] bg-main1-deep select-none cursor-grab active:cursor-grabbing touch-pan-y">
         {{-- 媒體／文案裁切在內層；紙邊要往下疊進 about，不能被 section overflow 裁掉 --}}
         <div class="absolute inset-0 z-0 overflow-hidden">
             <div id="hero-slideshow" class="absolute inset-0 z-0 w-full h-full overflow-hidden">

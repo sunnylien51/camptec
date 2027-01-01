@@ -14,9 +14,9 @@
         {{-- Logo 1–…／Contact 7–9／Navigate 10–12 --}}
         <div class="col-span-12 lg:col-span-5 flex flex-col items-start">
             <a href="/" class="group" aria-label="{{ $page->siteName }} Home">
-                <span class="logo-swap">
+                <span class="logo-swap relative inline-flex">
                     <img src="/images/logo.svg" alt="{{ $page->siteName }}" class="h-[76px] lg:h-[102px] w-auto">
-                    <img src="/images/logo-colorful.svg" alt="" aria-hidden="true" class="logo-swap-color">
+                    <img src="/images/logo-colorful.svg" alt="" aria-hidden="true" class="logo-swap-color absolute inset-0 h-full w-full object-contain opacity-0 pointer-events-none transition-opacity duration-300 group-hover:opacity-100">
                 </span>
             </a>
         </div>

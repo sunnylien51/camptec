@@ -77,9 +77,9 @@ return [
     |--------------------------------------------------------------------------
     */
     'heroSlides' => [
-        ['image' => '/images/main1.webp', 'imageMobile' => '/images/main1.webp'],
-        ['image' => '/images/main2.webp', 'imageMobile' => '/images/main2.webp'],
-        ['image' => '/images/main3.webp', 'imageMobile' => '/images/main3.webp'],
+        ['image' => '/images/main1.webp', 'imageMobile' => '/images/main1_mb.webp'],
+        ['image' => '/images/main2.webp', 'imageMobile' => '/images/main2_mb.webp'],
+        ['image' => '/images/main3.webp', 'imageMobile' => '/images/main3_mb.webp'],
     ],
     'heroIntro' => [
         'title' => "Engineering\nhigh-performance tents\nsince 1952.",

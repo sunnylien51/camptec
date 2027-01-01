@@ -45,9 +45,8 @@ const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
 const mobileNavMq = window.matchMedia('(max-width: 1199.98px)');
 const prefersReducedMotionNav = window.matchMedia('(prefers-reduced-motion: reduce)');
 // 左緣弧形展開（形狀變形）；不是位移路徑彎曲
-// 滿版目標橢圓較大，體感會偏快 → 時間加長補回來
-const MOBILE_MENU_OPEN_DURATION = 1.35;
-const MOBILE_MENU_CLOSE_DURATION = 1.05;
+const MOBILE_MENU_OPEN_DURATION = 0.85;
+const MOBILE_MENU_CLOSE_DURATION = 0.85;
 const MENU_CLIP_CLOSED = 'ellipse(0% 70% at 100% 50%)';
 // 動畫中繼：夠大的橢圓蓋過面板；結束改 inset(0) 才是真正直角滿版
 const MENU_CLIP_OPEN = 'ellipse(160% 160% at 100% 50%)';
@@ -480,33 +479,167 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 5000);
     }
 
-    // 滑鼠按住拖曳 / 觸控滑動換圖（不攔截頁面滾輪，避免影響往下瀏覽）
+    function peekIndex(direction) {
+        return direction === 1
+            ? (current < total - 1 ? current + 1 : 0)
+            : (current > 0 ? current - 1 : total - 1);
+    }
+
+    function clearDragPeek() {
+        slides.forEach((slide, index) => {
+            if (index === current) {
+                gsap.set(slide, { xPercent: 0, opacity: 1, zIndex: 2, pointerEvents: 'auto' });
+                return;
+            }
+            gsap.set(slide, { xPercent: 0, opacity: 0, zIndex: 1, pointerEvents: 'none' });
+            const inner = slidesInner[index];
+            if (inner) {
+                gsap.set(inner, { xPercent: 0, scaleX: 1 });
+            }
+        });
+        const currentInner = slidesInner[current];
+        if (currentInner) {
+            gsap.set(currentInner, { xPercent: 0, scaleX: 1 });
+        }
+    }
+
+    // 滑鼠／觸控跟手拖曳換圖
+    const DRAG_THRESHOLD = 48;
     let pointerDown = false;
+    let dragging = false;
     let startX = 0;
     let startY = 0;
+    let activePointerId = null;
+    let dragDirection = 0;
 
     heroSection.addEventListener('pointerdown', (e) => {
-        pointerDown = true;
-        startX = e.clientX;
-        startY = e.clientY;
-    });
-
-    window.addEventListener('pointerup', (e) => {
-        if (!pointerDown) {
+        if (isAnimating) {
             return;
         }
-        pointerDown = false;
-        const dx = e.clientX - startX;
-        const dy = e.clientY - startY;
-        const absX = Math.abs(dx);
-        const absY = Math.abs(dy);
-
-        if (Math.max(absX, absY) > 40) {
-            const delta = absX >= absY ? dx : dy;
-            navigate(delta < 0 ? 1 : -1);
-            resetAutoplay();
+        if (e.pointerType === 'mouse' && e.button !== 0) {
+            return;
+        }
+        pointerDown = true;
+        dragging = false;
+        dragDirection = 0;
+        startX = e.clientX;
+        startY = e.clientY;
+        activePointerId = e.pointerId;
+        if (autoplayTimer) {
+            clearInterval(autoplayTimer);
         }
     });
+
+    heroSection.addEventListener('pointermove', (e) => {
+        if (!pointerDown || e.pointerId !== activePointerId || isAnimating) {
+            return;
+        }
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        if (!dragging && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+            dragging = true;
+            try {
+                heroSection.setPointerCapture(e.pointerId);
+            } catch (err) {
+                // ignore
+            }
+        }
+
+        if (!dragging) {
+            return;
+        }
+
+        const width = heroSection.offsetWidth || 1;
+        const pct = (dx / width) * 100;
+        dragDirection = dx < 0 ? 1 : -1;
+        const upcoming = peekIndex(dragDirection);
+        const currentSlide = slides[current];
+        const upcomingSlide = slides[upcoming];
+
+        gsap.set(currentSlide, { xPercent: pct, opacity: 1, zIndex: 2, pointerEvents: 'auto' });
+        gsap.set(upcomingSlide, {
+            xPercent: dragDirection * 100 + pct,
+            opacity: 1,
+            zIndex: 3,
+            pointerEvents: 'none',
+        });
+        slides.forEach((slide, index) => {
+            if (index !== current && index !== upcoming) {
+                gsap.set(slide, { opacity: 0, xPercent: 0, zIndex: 1, pointerEvents: 'none' });
+            }
+        });
+    });
+
+    function endPointerDrag(e) {
+        if (!pointerDown || (activePointerId !== null && e.pointerId !== activePointerId)) {
+            return;
+        }
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        const wasDragging = dragging;
+        pointerDown = false;
+        dragging = false;
+        activePointerId = null;
+        try {
+            if (heroSection.hasPointerCapture?.(e.pointerId)) {
+                heroSection.releasePointerCapture(e.pointerId);
+            }
+        } catch (err) {
+            // ignore
+        }
+
+        if (!wasDragging) {
+            resetAutoplay();
+            return;
+        }
+
+        const absX = Math.abs(dx);
+        const absY = Math.abs(dy);
+        if (absX >= DRAG_THRESHOLD && absX >= absY) {
+            clearDragPeek();
+            navigate(dx < 0 ? 1 : -1);
+            resetAutoplay();
+            return;
+        }
+
+        const upcoming = dragDirection ? peekIndex(dragDirection) : null;
+        gsap.to(slides[current], { xPercent: 0, duration: 0.45, ease: 'power3.out' });
+        if (upcoming !== null && upcoming !== current) {
+            gsap.to(slides[upcoming], {
+                xPercent: dragDirection * 100,
+                duration: 0.45,
+                ease: 'power3.out',
+                onComplete: () => {
+                    gsap.set(slides[upcoming], { opacity: 0, xPercent: 0, zIndex: 1, pointerEvents: 'none' });
+                },
+            });
+        }
+        resetAutoplay();
+    }
+
+    heroSection.addEventListener('pointerup', endPointerDrag);
+    heroSection.addEventListener('pointercancel', endPointerDrag);
+
+    // Mac 觸控板兩指左右滑換圖；直向仍交給頁面／Lenis
+    const WHEEL_THRESHOLD = 8;
+    let wheelLock = false;
+
+    heroSection.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < WHEEL_THRESHOLD) {
+            return;
+        }
+        e.preventDefault();
+        if (isAnimating || wheelLock || dragging) {
+            return;
+        }
+        wheelLock = true;
+        navigate(e.deltaX > 0 ? 1 : -1);
+        resetAutoplay();
+        window.setTimeout(() => {
+            wheelLock = false;
+        }, 700);
+    }, { passive: false });
 
     updateProgress(0);
     resetAutoplay();

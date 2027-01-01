@@ -8,9 +8,9 @@
     <nav class="layout-grid-bar h-[76px] lg:h-[92px] justify-between items-center transition-all duration-300 relative" id="main-nav">
         {{-- Mobile Logo (left) / Desktop Logo (centered) --}}
         <a href="/" class="group flex items-center z-50 lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2" aria-label="{{ $page->siteName }} Home">
-            <span class="logo-swap">
+            <span class="logo-swap relative inline-flex">
                 <img id="main-logo" src="/images/logo.svg" alt="{{ $page->siteName }}" class="h-[44px] lg:h-[60px] w-auto transition-all duration-300">
-                <img src="/images/logo-colorful.svg" alt="" aria-hidden="true" class="logo-swap-color">
+                <img src="/images/logo-colorful.svg" alt="" aria-hidden="true" class="logo-swap-color absolute inset-0 h-full w-full object-contain opacity-0 pointer-events-none transition-opacity duration-300 group-hover:opacity-100">
             </span>
         </a>
 
