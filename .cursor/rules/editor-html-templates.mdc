@@ -1,0 +1,38 @@
+---
+description: 編輯器 HTML 範本標註（★ HTML 範本 · start／end；起點規則）
+alwaysApply: true
+---
+
+# 編輯器 HTML 範本標註
+
+之後新增／修改「HTML 範本，提供編輯器修改」區塊時，對照既有範本（Facilities／Services／About Brand Heritage 等）。
+
+## 範本起點（二選一）
+
+| 情況 | 範本從哪起 |
+| ---- | ---- |
+| **預設**：整段 section 內容都是範本 | **`layout-grid` 起**（例：Facilities 營運、Services intro、R&D Collaboration） |
+| **例外**：同一 `layout-grid` 裡還有欄位／迴圈區塊 | **該塊的 `col-span-12` 起**；grid 留在殼層（例：About Brand Heritage、R&D Technical Capabilities） |
+
+殼層一律不含：`<section …>`、Banner（紙邊由 `page-banner` 預設處理）、區塊換色用的 `data-paper-edge`。
+
+## 格式
+
+1. 外層 `★ SECTION ·`：可註起點（自 layout-grid／自 col-span-12）
+2. 範本本體用同款 `-----` 橫幅：
+
+```blade
+{{-- ----------------------------------------------------------------------
+     ★ HTML 範本 · {英文短名} - {中文} start
+     ---------------------------------------------------------------------- --}}
+… 內容 …
+{{-- ----------------------------------------------------------------------
+     ★ HTML 範本 · {英文短名} - {中文} end
+     ---------------------------------------------------------------------- --}}
+```
+
+## 硬規則
+
+- 名稱與對應 SECTION 同名（或明確對應區塊名）
+- 範本內禁止 `dl`／`dt`／`dd`（細節見 website-frontend-kb `editor-html-safe.md`）
+- 不要改用舊的 `=====`／`編輯器範本 START｜` 寫法

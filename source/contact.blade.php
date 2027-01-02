@@ -1,19 +1,31 @@
 ---
-title: 聯絡我們
-description: 聯絡我們
+title: Contact us
+description: Ready to develop your next tent project? Contact Camptec for OEM and ODM consultations.
 ---
 @extends('_layouts.main')
 
 @section('body')
+@php
+    $contactPage = $page->asArray($page->contactPage ?? []);
+    $banner = $page->asArray($contactPage['banner'] ?? []);
+@endphp
+
     @include('_components.page-banner', [
-        'enTitle' => 'CONTACT',
-        'zhTitle' => '聯絡我們',
-        'crumbs' => [['name' => '聯絡我們']],
+        'type' => 'text',
+        'title' => 'Contact us',
+        'intro' => $banner['intro'] ?? '',
+        'crumbs' => [['name' => 'Contact']],
     ])
 
-    <section class="layout-grid inner-page-padding">
-        <div class="max-w-3xl flex flex-col gap-6" data-aos="fade-up">
-            <p class="text-cb2 text-gray4">在此放入聯絡資訊或表單。</p>
-        </div>
-    </section>
+    {{-- ----------------------------------------------------------------------
+         ★ SECTION · Contact content - 諮詢表單
+         ---------------------------------------------------------------------- --}}
+    <div id="content">
+        @include('_components.contact-section', [
+            'eyebrowNum' => '',
+            'eyebrow' => 'START A PROJECT',
+            'formAction' => '/contact/',
+            'sectionId' => 'contact-form',
+        ])
+    </div>
 @endsection

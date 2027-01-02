@@ -26,7 +26,7 @@ alwaysApply: true
 
 膠囊按鈕（primary／light／outline／outline-light）高 56px、左右 padding 28px；按鈕標籤為 Outfit 12px 大寫。
 
-不屬於按鈕系列（保持現狀，不必歸類）：`nav-link`、`dropdown-item`、一般文字連結、漢堡選單 `#mobile-menu-btn`（結構性控制項）。
+不屬於按鈕系列（保持現狀，不必歸類）：`nav-link`、一般文字連結、漢堡選單 `#mobile-menu-btn`（結構性控制項）。
 
 ## 何時觸發
 

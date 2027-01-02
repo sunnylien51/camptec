@@ -12,7 +12,7 @@ alwaysApply: true
 | 前綴 | 意義 | 範圍 |
 | ---- | ---- | ---- |
 | `d` | Display 大展示標題 | `text-d1`…`d2` |
-| `h` | Heading 標題 | `text-h1`…`h3` |
+| `h` | Heading 標題 | `text-h1`…`h4` |
 | `b` | Body 內文／標籤 | `text-b1`…`b3` |
 
 - 數值依 Figma Local Text Styles 調整，不另寫字級 class。
@@ -29,9 +29,8 @@ alwaysApply: true
 新站改站名、聯絡方式、選單、頁尾時，只改 `config.php`，不要改 nav／footer Blade：
 
 - `contactInfo`：電話／信箱／地址
-- `socialLinks`：社群（`url` 空或 `#` 就不輸出）
 - `navItems`／`navCta`：主選單與 CTA
 - `footerColumns`：頁尾連結欄
-- `features`：`lenis`／`swiper`／`fancybox` 開關（關了就不載 CDN）
+- `features`：`lenis` 開關（關了就不載 CDN）；Swiper／Fancybox 本站未用，已從 head 移除，要用再加回
 
 巢狀設定進 Blade 前用 `$page->asArray(...)`。
